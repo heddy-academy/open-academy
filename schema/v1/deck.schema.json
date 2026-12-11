@@ -36,19 +36,27 @@
       "const": "GCSE"
     },
     "madeBy": {
-      "description": "GitHub handles of the makers, without @.",
+      "description": "GitHub handles of the people who made it, without @. Always a person, never an agent.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" }
     },
     "sources": {
-      "description": "Optional https links to BBC Bitesize or Oak National Academy pages you checked the facts against.",
+      "description": "Optional https links to BBC Bitesize or Oak National Academy pages you checked the facts against. Required when assistedBy is present.",
       "type": "array",
       "items": {
         "type": "string",
         "pattern": "^https://([a-z0-9-]+\\.)*(bbc\\.co\\.uk/bitesize|thenational\\.academy)(/|$)"
       }
+    },
+    "assistedBy": {
+      "description": "Optional. The AI agent(s) that helped the person in madeBy, e.g. [\"claude-code\"]. 1-3 short names. It never replaces madeBy, and when it is present sources must list at least one page (rule ITEM-SOURCES-AI).",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$" }
     },
     "cards": {
       "type": "array",
@@ -62,6 +70,10 @@
       "if": { "required": ["stage"] },
       "then": { "properties": { "yearBand": { "enum": ["10", "11"] } } },
       "else": { "properties": { "yearBand": { "enum": ["7", "8", "9"] } } }
+    },
+    {
+      "if": { "required": ["assistedBy"] },
+      "then": { "required": ["sources"], "properties": { "sources": { "minItems": 1 } } }
     }
   ],
   "$defs": {

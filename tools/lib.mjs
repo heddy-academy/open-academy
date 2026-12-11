@@ -126,3 +126,56 @@ export function jsonFiles(dir) {
 
 /** Atlas content files: decks and clips only. */
 export const isContentPath = (p) => /^items\/(decks|clips)\/[^/]+\/[^/]+\.json$/.test(p);
+
+/**
+ * The item a content path belongs to. Decks and clips are one file each; folder kinds that open
+ * later (a Jotbook is a folder) count the whole folder as one item. null for anything else.
+ */
+export function itemKeyOf(p) {
+  if (isContentPath(p)) return p;
+  const folder = /^items\/(jotbooks|papers)\/[^/]+\/[^/]+\//.exec(p);
+  return folder ? folder[0].replace(/\/$/, '') : null;
+}
+
+let academyCache = null;
+/** academy.json from the trusted checkout (ROOT), or {} when it is missing. */
+export function academy() {
+  if (academyCache) return academyCache;
+  const path = join(ROOT, 'academy.json');
+  academyCache = existsSync(path) ? readJson(path) : {};
+  return academyCache;
+}
+
+/** The flood-control policy, with safe defaults. */
+export function policy() {
+  return { maxOpenPrsPerAuthor: 3, wantedOnly: false, ...(academy().policy ?? {}) };
+}
+
+let wantedCache = null;
+/** wanted.json items, from the trusted checkout. */
+export function wanted() {
+  if (wantedCache) return wantedCache;
+  const path = join(ROOT, 'wanted.json');
+  wantedCache = existsSync(path) ? (readJson(path).items ?? []) : [];
+  return wantedCache;
+}
+
+let rulesCache = null;
+/** Every rule in rules/v1/*.rules.json, keyed by id. */
+export function rules() {
+  if (rulesCache) return rulesCache;
+  rulesCache = new Map();
+  const dir = join(ROOT, 'rules', 'v1');
+  if (!existsSync(dir)) return rulesCache;
+  for (const name of readdirSync(dir).filter((n) => n.endsWith('.rules.json')).sort()) {
+    for (const rule of readJson(join(dir, name))) rulesCache.set(rule.id, { ...rule, file: `rules/v1/${name}` });
+  }
+  return rulesCache;
+}
+
+/** Escape one JSON Pointer segment (RFC 6901). */
+export const ptr = (...parts) => parts.map((p) => `/${String(p).replace(/~/g, '~0').replace(/\//g, '~1')}`).join('');
+
+export const kebab = (s) => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** The slug `new.mjs deck <topicId>` would write for a topic. */
+export const defaultSlug = (t) => `${t.subject.toLowerCase()}-y${t.year}-${kebab(t.name)}`.slice(0, 80).replace(/-$/, '');

@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // new — scaffold an Atlas file from a topic id, then fill in the blanks.
 //
-//   node tools/new.mjs deck <topicId> [--slug <slug>] [--by <github-handle>] [--cards 10]
-//   node tools/new.mjs clip <youtubeId> --topic <topicId> [--by <github-handle>]
+//   node tools/new.mjs deck <topicId> [--slug <slug>] [--by <github-handle>] [--cards 10] [--assisted-by <agent>]
+//   node tools/new.mjs clip <youtubeId> --topic <topicId> [--by <github-handle>] [--assisted-by <agent>]
+//
+// --assisted-by names the AI agent helping (e.g. claude-code, codex; comma-separate up to three).
+// It also writes an empty "sources" list: an agent-assisted item must list a source page.
 //
 // The empty fields fail atlas-check on purpose, so nothing half-made slips through.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ATLAS, rel, takenSlugs, topics } from './lib.mjs';
+import { ATLAS, defaultSlug, rel, takenSlugs, topics } from './lib.mjs';
 
 const [kind, id, ...rest] = process.argv.slice(2);
 const opt = (name) => {
@@ -27,7 +30,16 @@ function handle() {
   return [];
 }
 
-const kebab = (s) => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** assistedBy + an empty sources list to fill, or nothing. */
+function assisted() {
+  const given = opt('assisted-by');
+  if (given === undefined) return {};
+  const names = given.split(',').map((s) => s.trim()).filter(Boolean);
+  if (names.length < 1 || names.length > 3 || names.some((n) => !/^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$/.test(n))) {
+    fail('--assisted-by takes one to three agent names, comma-separated, e.g. --assisted-by claude-code');
+  }
+  return { assistedBy: names, sources: [] };
+}
 
 function write(path, data) {
   if (existsSync(path)) fail(`${rel(path)} already exists. Edit it, or pick another name.`);
@@ -42,7 +54,7 @@ if (kind === 'deck') {
   if (!t) fail('Usage: node tools/new.mjs deck <topicId>. Topic ids are in topics/ks3.json and gcse.json.');
   const gcse = t.year === '10' || t.year === '11';
   if (!gcse && !['7', '8', '9'].includes(t.year)) fail(`Topic ${t.id} is not taught in a single year (${t.year}); pick another.`);
-  const slug = opt('slug') ?? `${t.subject.toLowerCase()}-y${t.year}-${kebab(t.name)}`.slice(0, 80).replace(/-$/, '');
+  const slug = opt('slug') ?? defaultSlug(t);
   if (takenSlugs().has(slug)) fail(`"${slug}" is an official Atlas slug. Pass --slug with another name.`);
   const n = Math.min(20, Math.max(10, Number(opt('cards') ?? 10)));
   const card = { front: '', back: '', hint: '', extra: '', misconception: '', taxonomyNode: t.id };
@@ -56,6 +68,7 @@ if (kind === 'deck') {
     yearBand: t.year,
     ...(gcse ? { stage: 'GCSE' } : {}),
     madeBy: handle(),
+    ...assisted(),
     cards: Array.from({ length: n }, () => ({ ...card })),
   });
 } else if (kind === 'clip') {
@@ -73,8 +86,9 @@ if (kind === 'deck') {
     durationSec: 0,
     subjectCode: subject,
     madeBy: handle(),
+    ...assisted(),
     chapters: [{ topicId: t.id, startSec: 0, endSec: 0, keyPoints: ['', '', ''] }],
   });
 } else {
-  fail('Usage:\n  node tools/new.mjs deck <topicId> [--slug <slug>] [--by <handle>] [--cards 10]\n  node tools/new.mjs clip <youtubeId> --topic <topicId> [--by <handle>]');
+  fail('Usage:\n  node tools/new.mjs deck <topicId> [--slug <slug>] [--by <handle>] [--cards 10] [--assisted-by <agent>]\n  node tools/new.mjs clip <youtubeId> --topic <topicId> [--by <handle>] [--assisted-by <agent>]');
 }
