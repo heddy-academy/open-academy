@@ -10,13 +10,29 @@
   "takenSlugs": "topics/taken-slugs.json",
   "wanted": "wanted.json",
   "makers": "makers.json",
+  "rules": {
+    "common": "rules/v1/common.rules.json",
+    "deck": "rules/v1/deck.rules.json",
+    "clip": "rules/v1/clip.rules.json"
+  },
+  "commands": {
+    "find": "node tools/find.mjs <words…> [--kind deck|clip] [--json]",
+    "check": "node tools/atlas-check.mjs --changed --json",
+    "checkFile": "node tools/atlas-check.mjs <path> --json",
+    "selftest": "node tools/selftest.mjs",
+    "rulesCheck": "node tools/rules-check.mjs"
+  },
   "check": {
     "changed": "node tools/atlas-check.mjs --changed",
+    "json": "node tools/atlas-check.mjs --changed --json",
     "file": "node tools/atlas-check.mjs <path>",
-    "clean": "All clean."
+    "clean": "All clean.",
+    "jsonShape": "{ ok, files: [{ file, kind, findings: [{ ruleId, severity: block|warn, pointer, message, fix }] }], summary }"
   },
   "pullRequest": { "onePerItem": true, "template": ".github/PULL_REQUEST_TEMPLATE.md" },
+  "policy": { "maxOpenPrsPerAuthor": 3, "wantedOnly": false },
   "sourcesAllowed": ["https://www.bbc.co.uk/bitesize/", "https://www.thenational.academy/"],
+  "$commentSources": "Widening sourcesAllowed also needs the sources pattern in schema/v1/*.schema.json.",
   "kinds": [
     {
       "kind": "deck",
@@ -24,8 +40,11 @@
       "path": "items/decks/<subject lower-case>/<slug>.json",
       "schema": "schema/v1/deck.schema.json",
       "example": "examples/deck.example.json",
-      "new": "node tools/new.mjs deck <topicId> --by <github-handle>",
-      "limits": { "cards": [10, 20] }
+      "rules": "rules/v1/deck.rules.json",
+      "new": "node tools/new.mjs deck <topicId> --by <github-handle> [--assisted-by <agent>]",
+      "limits": { "cards": [10, 20] },
+      "optionalFields": ["stage", "sources", "assistedBy"],
+      "assistedBy": { "items": [1, 3], "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$", "requiresSources": true }
     },
     {
       "kind": "clip",
@@ -33,7 +52,10 @@
       "path": "items/clips/<subject lower-case>/<youtubeId>.json",
       "schema": "schema/v1/clip.schema.json",
       "example": "examples/clip.example.json",
-      "new": "node tools/new.mjs clip <youtubeId> --topic <topicId> --by <github-handle>"
+      "rules": "rules/v1/clip.rules.json",
+      "new": "node tools/new.mjs clip <youtubeId> --topic <topicId> --by <github-handle> [--assisted-by <agent>]",
+      "optionalFields": ["uploadDate", "sources", "assistedBy"],
+      "assistedBy": { "items": [1, 3], "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$", "requiresSources": true }
     },
     { "kind": "translation", "status": "planned", "path": "items/translations/zh-Hans/<deck-slug>.json" },
     { "kind": "jotbook", "status": "planned", "path": "items/jotbooks/<subject>/<slug>/" },

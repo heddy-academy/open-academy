@@ -1,0 +1,238 @@
+[
+  {
+    "id": "DECK-SLUG",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "slug is 3–80 lower-case letters and digits joined by single hyphens.",
+    "bad": "\"slug\": \"Photosynthesis_Year8\"",
+    "good": "\"slug\": \"biol-y8-photosynthesis-rate\"",
+    "standard": "#deck-house-rules"
+  },
+  {
+    "id": "DECK-FILE-NAME",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "The file name is the slug.",
+    "bad": "items/decks/biol/my-deck.json with slug \"biol-y8-photosynthesis\"",
+    "good": "items/decks/biol/biol-y8-photosynthesis.json",
+    "standard": "#decks",
+    "fix": "Rename the file to <slug>.json."
+  },
+  {
+    "id": "DECK-SLUG-TAKEN",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "The slug is new: not an official Atlas slug (topics/taken-slugs.json) and not another community deck's.",
+    "bad": "\"slug\": \"biol-body-systems\"",
+    "good": "a slug no file or official deck uses",
+    "standard": "#deck-house-rules",
+    "fix": "Pick a slug that `node tools/find.mjs <slug>` reports as free, and rename the file."
+  },
+  {
+    "id": "DECK-SUBJECT",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "subjectCode is one of MATH ENLA ENLI BIOL CHEM PHYS HIST GEOG, and the folder is its lower-case form.",
+    "bad": "a BIOL deck in items/decks/chem/",
+    "good": "a BIOL deck in items/decks/biol/",
+    "standard": "#decks"
+  },
+  {
+    "id": "DECK-STRAND",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "strandKey is the strand of the cards' topics.",
+    "bad": "no strandKey",
+    "good": "\"strandKey\": \"cells-organisation\"",
+    "standard": "#decks"
+  },
+  {
+    "id": "DECK-TITLE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A title a student understands, up to 100 characters.",
+    "bad": "no title",
+    "good": "\"title\": \"Photosynthesis rate and the starch test, Year 8\"",
+    "standard": "#decks"
+  },
+  {
+    "id": "DECK-TITLE-UNIQUE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "No two community decks share a title.",
+    "bad": "a title another deck already has",
+    "good": "a title of its own",
+    "standard": "#deck-house-rules"
+  },
+  {
+    "id": "DECK-STAGE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "stage is only \"GCSE\", and only on Year 10–11 decks.",
+    "bad": "\"stage\": \"KS3\"",
+    "good": "no stage on a Year 8 deck; \"stage\": \"GCSE\" on a Year 10 deck",
+    "standard": "#decks"
+  },
+  {
+    "id": "DECK-YEAR-BAND",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "yearBand is required: \"7\", \"8\" or \"9\", or \"10\"/\"11\" with \"stage\": \"GCSE\".",
+    "bad": "no yearBand",
+    "good": "\"yearBand\": \"8\"",
+    "standard": "#deck-topics"
+  },
+  {
+    "id": "DECK-CARD-COUNT",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A deck holds 10–20 cards.",
+    "bad": "6 cards",
+    "good": "12 cards",
+    "standard": "#decks"
+  },
+  {
+    "id": "DECK-CARD-FIELDS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Every card has front, back, hint, extra and taxonomyNode; misconception, when present, is text.",
+    "bad": "a card with no extra",
+    "good": "a card with all five fields filled in",
+    "standard": "#deck-why"
+  },
+  {
+    "id": "DECK-TEXT-LENGTH",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "extra is up to 700 characters; front, back, hint and misconception up to 500.",
+    "bad": "a 900-character extra",
+    "good": "two short sentences",
+    "standard": "#deck-why"
+  },
+  {
+    "id": "DECK-CARD-TYPE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "cardType is basic, basic_reversed, type_in, cloze or cloze_multi.",
+    "bad": "\"cardType\": \"multiple_choice\"",
+    "good": "\"cardType\": \"type_in\"",
+    "standard": "#deck-card-types"
+  },
+  {
+    "id": "DECK-CLOZE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A cloze front has exactly one {{gap}}, a cloze_multi front 2–4, and no other card type has any.",
+    "bad": "\"cardType\": \"cloze\", front with no {{gap}}",
+    "good": "\"cardType\": \"cloze\", front \"carbon dioxide + water → {{glucose}} + oxygen\"",
+    "standard": "#deck-card-types"
+  },
+  {
+    "id": "DECK-CLOZE-MIX",
+    "severity": "warn",
+    "checkedBy": "bot",
+    "rule": "Most cards in a deck are basic; keep cloze for the cards that need it.",
+    "bad": "8 cloze cards out of 10",
+    "good": "2 cloze cards out of 10",
+    "standard": "#deck-card-types"
+  },
+  {
+    "id": "DECK-DUPLICATE-FRONT",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "No two cards in a deck share a front.",
+    "bad": "two cards both asking \"What is a limiting factor?\"",
+    "good": "every front different",
+    "standard": "#deck-house-rules"
+  },
+  {
+    "id": "DECK-ONE-FACT",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A card asks for one thing.",
+    "bad": "\"Name three things a plant needs for photosynthesis.\"",
+    "good": "\"What gas do plants take in for photosynthesis?\"",
+    "standard": "#deck-one-fact"
+  },
+  {
+    "id": "DECK-HINT-LEAK",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A hint shares no word of four or more letters with the back.",
+    "bad": "back \"Carbon dioxide\", hint \"Carbon with two oxygens.\"",
+    "good": "back \"Carbon dioxide\", hint \"Animals breathe this gas out.\"",
+    "standard": "#deck-hints"
+  },
+  {
+    "id": "DECK-TOPIC",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Every taxonomyNode is a topic id in topics/, with the deck's subject, strand and year.",
+    "bad": "\"taxonomyNode\": \"photosynthesis\"",
+    "good": "\"taxonomyNode\": \"b15\"",
+    "standard": "#deck-topics"
+  },
+  {
+    "id": "DECK-MISCONCEPTIONS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "At least two in three cards name a common mistake, and why it is wrong.",
+    "bad": "4 of 12 cards with a misconception",
+    "good": "10 of 12 cards with a misconception",
+    "standard": "#deck-misconceptions"
+  },
+  {
+    "id": "DECK-TIER",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "tier is only on GCSE decks, and is \"both\" or \"higher\".",
+    "bad": "\"tier\": \"higher\" on a Year 8 deck",
+    "good": "\"tier\": \"higher\" on a Year 11 deck",
+    "standard": "#decks"
+  },
+  {
+    "id": "DECK-SERIAL",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "serial is never written by hand; the import adds it, and an edit keeps each one as it was.",
+    "bad": "a new deck with \"serial\": \"BIOL-0001\"",
+    "good": "no serial on a new deck",
+    "standard": "#deck-house-rules"
+  },
+  {
+    "id": "DECK-MERGED-CARDS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "An edit to a merged deck changes words, not cards: no card added, removed or moved.",
+    "bad": "a 13th card added to a merged 12-card deck",
+    "good": "the new card in a new deck",
+    "standard": "#deck-house-rules"
+  },
+  {
+    "id": "DECK-EXTRA-WHY",
+    "severity": "warn",
+    "checkedBy": "person",
+    "rule": "extra adds a reason or a link to the next idea; it does not repeat the back.",
+    "bad": "back \"Chlorophyll\", extra \"The answer is chlorophyll.\"",
+    "good": "extra \"It is found in chloroplasts and absorbs mostly red and blue light.\"",
+    "standard": "#deck-why"
+  },
+  {
+    "id": "DECK-UK-CORRECT",
+    "severity": "block",
+    "checkedBy": "person",
+    "rule": "Facts are correct for the UK curriculum: the National Curriculum at Key Stage 3 and the main GCSE specifications.",
+    "bad": "a fact from a different country's syllabus",
+    "good": "a fact checked against BBC Bitesize or Oak National Academy",
+    "standard": "#deck-uk"
+  },
+  {
+    "id": "DECK-SAFE",
+    "severity": "block",
+    "checkedBy": "person",
+    "rule": "Nothing a parent would not want their child to read.",
+    "bad": "\"Ask Mr Patel in room 12 for the answer.\"",
+    "good": "no people at all, just the science",
+    "standard": "#deck-safe"
+  }
+]

@@ -52,20 +52,22 @@ cd open-academy && codex
 
 1. Fork 本仓库并克隆你的 fork：`gh repo fork heddy-academy/open-academy --clone`。
 2. 新建分支：`git switch -c atlas/my-deck`。
-3. 新建文件。可以从 [`examples/`](examples/) 复制一个，也可以用脚本生成骨架：
+3. 先找话题，再新建文件。可以从 [`examples/`](examples/) 复制一个，也可以用脚本生成骨架：
    ```bash
+   node tools/find.mjs photosynthesis year 8         # 是否在征集？已经有人做了吗？slug 能用吗？
    node tools/new.mjs deck b15 --by your-github-handle
    node tools/new.mjs clip hkBrw2fG75U --topic c1 --by your-github-handle
    ```
    卡组放在 `items/decks/<科目>/<slug>.json`，短片放在 `items/clips/<科目>/<youtubeId>.json`。
+   如果有 AI 助手帮忙，加上 `--assisted-by claude-code`（或 `codex`）：它会填好 `assistedBy`，然后你要在 `sources` 里列出核对过的网页（见[借助 AI 助手制作](STANDARD.zh-CN.md#assisted-by)）。
 4. 填好内容，然后反复检查，直到最后一行显示 **All clean.**：
    ```bash
    node tools/atlas-check.mjs --changed
    ```
-   `✓` 通过，`!` 警告（不影响提交），`✗` 必须修改。
+   `✓` 通过，`!` 警告（不影响提交），`✗` 必须修改。每行末尾带规则编号，例如 `[DECK-HINT-LEAK]`；加上 `--json` 可以看到同样的结果，每条附一句修改建议。
 5. 提交、推送，然后开 Pull Request。模板里要填几行信息和一个简短的检查清单。
 
-一个 Pull Request 只放一份内容。
+一个 Pull Request 只放一份内容；每人同时最多开三个 Pull Request。
 
 ## 提交 Pull Request 之后
 

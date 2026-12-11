@@ -58,20 +58,24 @@ Then ask: *use the atlas skill to make an Atlas deck: Year 8 biology, photosynth
 
 1. Fork the repo and clone your fork: `gh repo fork heddy-academy/open-academy --clone`.
 2. Make a branch: `git switch -c atlas/my-deck`.
-3. Start a file. Either copy one from [`examples/`](examples/) or scaffold it:
+3. Find a topic, then start a file. Either copy one from [`examples/`](examples/) or scaffold it:
    ```bash
+   node tools/find.mjs photosynthesis year 8         # wanted? already made? slug free?
    node tools/new.mjs deck b15 --by your-github-handle
    node tools/new.mjs clip hkBrw2fG75U --topic c1 --by your-github-handle
    ```
    Decks go in `items/decks/<subject>/<slug>.json`, clips in `items/clips/<subject>/<youtubeId>.json`.
+   If an AI agent helped, add `--assisted-by claude-code` (or `codex`): it fills in `assistedBy`, and you
+   then list the pages you checked in `sources` ([Made with an AI agent](STANDARD.md#assisted-by)).
 4. Fill it in, then check it until the last line says **All clean.**:
    ```bash
    node tools/atlas-check.mjs --changed
    ```
-   `✓` passed, `!` a warning that does not block, `✗` must be fixed.
+   `✓` passed, `!` a warning that does not block, `✗` must be fixed. Each line ends with its rule id,
+   such as `[DECK-HINT-LEAK]`; add `--json` for the same findings with a one-sentence fix each.
 5. Commit, push, and open a pull request. The template asks for a few lines and a short checklist.
 
-One item per pull request.
+One item per pull request, and at most three open pull requests at a time.
 
 ## After you open the pull request
 
