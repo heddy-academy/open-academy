@@ -6,8 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 // ROOT is the checkout these tools run from. Topics and taken slugs are always read from here,
 // so in CI a trusted copy of main supplies both the rules and the reference data.
-export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const ATLAS = join(ROOT, 'atlas');
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// The repo root holds topics/, wanted.json and makers.json; items live under items/.
+export const ATLAS = ROOT;
+export const ITEMS = 'items';
 
 // The tree being checked. Usually the same checkout; in CI it is the pull request's own
 // checkout, passed with --root, while the tools themselves come from the base branch.
@@ -29,7 +31,7 @@ export function configure(argv) {
   }
   return rest;
 }
-export const REPO_URL = 'https://github.com/maggielovelace/aitutors-plugin';
+export const REPO_URL = 'https://github.com/heddy-academy/open-academy';
 
 export const SUBJECTS = ['MATH', 'ENLA', 'ENLI', 'BIOL', 'CHEM', 'PHYS', 'HIST', 'GEOG'];
 export const SUBJECT_NAMES = {
@@ -123,4 +125,4 @@ export function jsonFiles(dir) {
 }
 
 /** Atlas content files: decks and clips only. */
-export const isContentPath = (p) => /^atlas\/(decks|clips)\/[^/]+\/[^/]+\.json$/.test(p);
+export const isContentPath = (p) => /^items\/(decks|clips)\/[^/]+\/[^/]+\.json$/.test(p);

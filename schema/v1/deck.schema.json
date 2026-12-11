@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/maggielovelace/aitutors-plugin/blob/main/atlas/schema/deck.schema.json",
+  "$id": "https://github.com/heddy-academy/open-academy/blob/main/schema/v1/deck.schema.json",
   "title": "Atlas deck",
-  "description": "One community flashcard deck for the aitutors.me Atlas. The shape only; atlas/tools/atlas-check.mjs also checks the rules in atlas/STANDARD.md (one fact per card, no hint leak, real topics, common mistakes).",
+  "description": "One community flashcard deck for the aitutors.me Atlas. The shape only; tools/atlas-check.mjs also checks the rules in STANDARD.md (one fact per card, no hint leak, real topics, common mistakes).",
   "type": "object",
   "additionalProperties": false,
   "required": ["kind", "slug", "subjectCode", "strandKey", "title", "yearBand", "madeBy", "cards"],
@@ -10,7 +10,7 @@
     "$schema": { "type": "string" },
     "kind": { "const": "deck" },
     "slug": {
-      "description": "Kebab-case id, also the file name. Must not be an official Atlas slug (atlas/topics/taken-slugs.json).",
+      "description": "Kebab-case id, also the file name. Must not be an official Atlas slug (topics/taken-slugs.json).",
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
       "minLength": 3,
@@ -21,7 +21,7 @@
       "enum": ["MATH", "ENLA", "ENLI", "BIOL", "CHEM", "PHYS", "HIST", "GEOG"]
     },
     "strandKey": {
-      "description": "The strand of the cards' topics, as written in atlas/topics/*.json.",
+      "description": "The strand of the cards' topics, as written in topics/*.json.",
       "type": "string",
       "minLength": 1
     },
@@ -76,7 +76,7 @@
         "hint": { "$ref": "#/$defs/text", "description": "Narrows the search. Shares no word of 4+ letters with the back." },
         "extra": { "type": "string", "minLength": 1, "maxLength": 700, "pattern": "\\S", "description": "The why, read after answering." },
         "misconception": { "$ref": "#/$defs/text", "description": "A common mistake. At least two in three cards need one." },
-        "taxonomyNode": { "type": "string", "minLength": 1, "description": "A topic id from atlas/topics/*.json." },
+        "taxonomyNode": { "type": "string", "minLength": 1, "description": "A topic id from topics/*.json." },
         "cardType": {
           "type": "string",
           "enum": ["basic", "basic_reversed", "type_in", "cloze", "cloze_multi"],

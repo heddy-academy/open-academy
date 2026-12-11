@@ -1,4 +1,4 @@
-# Checks every pull request that touches atlas/ or .github/.
+# Checks every pull request that touches items/, the tools, the schema, the topics or .github/.
 #
 # Runs on `pull_request`, never `pull_request_target`: a fork's code runs with a
 # read-only token and no secrets. Nothing is installed; the tools are plain Node.
@@ -6,18 +6,18 @@
 # The tools never come from the pull request. The base branch is checked out into
 # trusted/ and the pull request into pr/; the tools in trusted/ check the files in
 # pr/. So a contributor cannot edit atlas-check to pass their own item, and the
-# scope check fails any fork change to atlas/tools/ or .github/.
+# scope check fails any fork change to tools/ or .github/.
 #
 # Limit: GitHub takes this workflow file itself from the pull request, so a fork
 # that edits it can change what runs here. Such a change is visible in the diff,
 # routed to the owner by CODEOWNERS, and the private import re-runs the product's
 # checks on every item. Keep "Require approval for all external contributors"
 # on in Settings → Actions so a fork's workflow only runs after the owner looks.
-name: Atlas check
+name: Academy check
 
 on:
   pull_request:
-    paths: ["atlas/**", ".github/**"]
+    paths: ["items/**", "tools/**", "schema/**", "topics/**", "examples/**", ".github/**"]
 
 permissions:
   contents: read
@@ -57,20 +57,20 @@ jobs:
         with:
           node-version: 20
 
-      # A fork may only add or edit atlas/decks/** and atlas/clips/**.
+      # A fork may only add or edit items/decks/** and items/clips/**.
       # Branches in this repo belong to maintainers, so they skip it.
       - name: Scope
         env:
           ALLOW_ALL: ${{ github.event.pull_request.head.repo.fork && '0' || '1' }}
-        run: node trusted/atlas/tools/scope-check.mjs --root pr --base "$BASE_SHA"
+        run: node trusted/tools/scope-check.mjs --root pr --base "$BASE_SHA"
 
       - name: Check changed decks and clips
-        run: node trusted/atlas/tools/atlas-check.mjs --root pr --base "$BASE_SHA" --changed
+        run: node trusted/tools/atlas-check.mjs --root pr --base "$BASE_SHA" --changed
 
       - name: Decide labels
         id: label
         if: always()
-        run: node trusted/atlas/tools/label.mjs --root pr --base "$BASE_SHA"
+        run: node trusted/tools/label.mjs --root pr --base "$BASE_SHA"
 
       # A fork's token is read-only under pull_request, so labels apply only to
       # branches in this repo. The decision is in the job summary either way.

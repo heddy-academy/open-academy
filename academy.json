@@ -1,0 +1,44 @@
+{
+  "$comment": "The machine-readable map of the Heddy Open Academy. Agents: read this before anything else, then AGENTS.md.",
+  "name": "heddy-open-academy",
+  "repo": "https://github.com/heddy-academy/open-academy",
+  "licence": "CC-BY-4.0",
+  "schemaVersion": 1,
+  "agents": "AGENTS.md",
+  "standard": { "en": "STANDARD.md", "zh-CN": "STANDARD.zh-CN.md" },
+  "topics": ["topics/ks3.json", "topics/gcse.json"],
+  "takenSlugs": "topics/taken-slugs.json",
+  "wanted": "wanted.json",
+  "makers": "makers.json",
+  "check": {
+    "changed": "node tools/atlas-check.mjs --changed",
+    "file": "node tools/atlas-check.mjs <path>",
+    "clean": "All clean."
+  },
+  "pullRequest": { "onePerItem": true, "template": ".github/PULL_REQUEST_TEMPLATE.md" },
+  "sourcesAllowed": ["https://www.bbc.co.uk/bitesize/", "https://www.thenational.academy/"],
+  "kinds": [
+    {
+      "kind": "deck",
+      "status": "open",
+      "path": "items/decks/<subject lower-case>/<slug>.json",
+      "schema": "schema/v1/deck.schema.json",
+      "example": "examples/deck.example.json",
+      "new": "node tools/new.mjs deck <topicId> --by <github-handle>",
+      "limits": { "cards": [10, 20] }
+    },
+    {
+      "kind": "clip",
+      "status": "open",
+      "path": "items/clips/<subject lower-case>/<youtubeId>.json",
+      "schema": "schema/v1/clip.schema.json",
+      "example": "examples/clip.example.json",
+      "new": "node tools/new.mjs clip <youtubeId> --topic <topicId> --by <github-handle>"
+    },
+    { "kind": "translation", "status": "planned", "path": "items/translations/zh-Hans/<deck-slug>.json" },
+    { "kind": "jotbook", "status": "planned", "path": "items/jotbooks/<subject>/<slug>/" },
+    { "kind": "paper", "status": "planned", "path": "items/papers/<subject>/<slug>/", "note": "original papers only; never an exam board's" },
+    { "kind": "whiteboard", "status": "planned", "path": "items/whiteboards/<subject>/<slug>.json" }
+  ],
+  "subjects": ["MATH", "ENLA", "ENLI", "BIOL", "CHEM", "PHYS", "HIST", "GEOG"]
+}

@@ -1,11 +1,11 @@
-# Atlas licence
+# Heddy Open Academy licence
 
-Everything in the `atlas/` folder of this repository is licensed under the
+Everything in this repository is licensed under the
 **Creative Commons Attribution 4.0 International licence (CC BY 4.0)**:
 <https://creativecommons.org/licenses/by/4.0/>
 
-That covers the decks, the clip files, the examples, the Standard, the schemas,
-the topic lists and the tools in `atlas/tools/`.
+That covers the items under `items/`, the examples, the Standard, the schemas,
+the topic lists, the tools in `tools/` and the agent skill in `plugin/`.
 
 ## What you may do
 
@@ -17,7 +17,7 @@ as long as you give credit.
 Name the makers, link to the source and say it is CC BY 4.0. For example:
 
 > "Photosynthesis rate and the starch test, Year 8" by maggielovelace, from the
-> [aitutors.me Atlas](https://github.com/maggielovelace/aitutors-plugin/tree/main/atlas),
+> [Heddy Open Academy](https://github.com/heddy-academy/open-academy),
 > licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The makers of an item are the GitHub handles in its `madeBy` field. If you
@@ -33,11 +33,10 @@ re-upload or re-host a video because a clip file names it.
 ## What this licence does not cover
 
 - The names "AI Tutors", "aitutors.me" and "Heddy", the logos, and the tutor
-  and Heddy characters. See the root [LICENSE](../LICENSE).
-- Anything outside `atlas/`. Each folder says its own terms.
+  and Heddy characters. They are trademarks of AI Tutors and are not licensed here.
 
 ## Contributions
 
-By opening a pull request that adds or changes anything in `atlas/`, you agree
+By opening a pull request that adds or changes anything in this repository, you agree
 that your contribution is published under CC BY 4.0, and you confirm it is your
 own work, or that you have the right to share it on those terms.

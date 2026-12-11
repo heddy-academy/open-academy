@@ -1,5 +1,5 @@
 {
-  "$schema": "../schema/clip.schema.json",
+  "$schema": "../schema/v1/clip.schema.json",
   "kind": "clip",
   "youtubeId": "hkBrw2fG75U",
   "title": "GCSE Chemistry - States of Matter & Changing State",

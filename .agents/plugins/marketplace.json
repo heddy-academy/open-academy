@@ -1,0 +1,12 @@
+{
+  "name": "heddy-academy",
+  "interface": { "displayName": "Heddy Open Academy" },
+  "plugins": [
+    {
+      "name": "academy",
+      "source": { "source": "local", "path": "./plugin" },
+      "policy": { "installation": "AVAILABLE" },
+      "category": "Education"
+    }
+  ]
+}

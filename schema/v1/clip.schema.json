@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/maggielovelace/aitutors-plugin/blob/main/atlas/schema/clip.schema.json",
+  "$id": "https://github.com/heddy-academy/open-academy/blob/main/schema/v1/clip.schema.json",
   "title": "Atlas clip",
-  "description": "One YouTube video cut into timed chapters, each tied to one topic with three key points. The shape only; atlas/tools/atlas-check.mjs also checks chapter order, lengths and topics.",
+  "description": "One YouTube video cut into timed chapters, each tied to one topic with three key points. The shape only; tools/atlas-check.mjs also checks chapter order, lengths and topics.",
   "type": "object",
   "additionalProperties": false,
   "required": ["kind", "youtubeId", "title", "channel", "channelUrl", "durationSec", "subjectCode", "madeBy", "chapters"],
@@ -41,7 +41,7 @@
         "additionalProperties": false,
         "required": ["topicId", "startSec", "endSec", "keyPoints"],
         "properties": {
-          "topicId": { "type": "string", "minLength": 1, "description": "A topic id from atlas/topics/*.json." },
+          "topicId": { "type": "string", "minLength": 1, "description": "A topic id from topics/*.json." },
           "startSec": { "type": "integer", "minimum": 0 },
           "endSec": { "type": "integer", "minimum": 30, "description": "A chapter runs 30 seconds to 15 minutes, and ends by durationSec." },
           "keyPoints": {

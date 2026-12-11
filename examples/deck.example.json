@@ -1,5 +1,5 @@
 {
-  "$schema": "../schema/deck.schema.json",
+  "$schema": "../schema/v1/deck.schema.json",
   "kind": "deck",
   "slug": "biol-y8-photosynthesis-rate-starch-test",
   "subjectCode": "BIOL",

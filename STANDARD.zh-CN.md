@@ -2,7 +2,7 @@
 
 [English](STANDARD.md) · **简体中文**
 
-这份标准说明一套好的 Atlas 卡组、一条好的 Atlas 短片应该是什么样子。每条规则都配有反例和正例。标 ⚙ 的规则由 `node atlas/tools/atlas-check.mjs` 自动检查，其余由审核人逐张读卡、逐段看片来把关。
+这份标准说明一套好的 Atlas 卡组、一条好的 Atlas 短片应该是什么样子。每条规则都配有反例和正例。标 ⚙ 的规则由 `node tools/atlas-check.mjs` 自动检查，其余由审核人逐张读卡、逐段看片来把关。
 
 本标准只描述**内容本身**，不涉及怎么用它来教。人和 AI 助手都按同一套标准来做。
 
@@ -18,14 +18,14 @@
 
 ## 卡组
 
-一套卡组就是一个 JSON 文件，包含 10–20 张闪卡，对应英国课程里的一条知识线：`atlas/decks/<科目>/<slug>.json`。可以从 [`examples/deck.example.json`](examples/deck.example.json) 改起，也可以运行 `node atlas/tools/new.mjs deck <话题编号>` 生成骨架。完整格式见 [`schema/deck.schema.json`](schema/deck.schema.json)。
+一套卡组就是一个 JSON 文件，包含 10–20 张闪卡，对应英国课程里的一条知识线：`items/decks/<科目>/<slug>.json`。可以从 [`examples/deck.example.json`](examples/deck.example.json) 改起，也可以运行 `node tools/new.mjs deck <话题编号>` 生成骨架。完整格式见 [`schema/v1/deck.schema.json`](schema/v1/deck.schema.json)。
 
 | 字段 | |
 |---|---|
 | `kind` | `"deck"` |
 | `slug` | 小写英文单词用连字符连起来，同时也是文件名 ⚙ |
 | `subjectCode` | `MATH` `ENLA` `ENLI` `BIOL` `CHEM` `PHYS` `HIST` `GEOG` 之一，所在文件夹是它的小写形式 ⚙ |
-| `strandKey` | 卡片所属话题的知识线，取自 `atlas/topics/` ⚙ |
+| `strandKey` | 卡片所属话题的知识线，取自 `topics/` ⚙ |
 | `title` | 学生看到的标题，例如 "Photosynthesis rate and the starch test, Year 8" |
 | `yearBand` | 必填：`"7"`、`"8"` 或 `"9"`。每张卡的话题都必须属于这个年级 ⚙ |
 | `stage` | 只用于 GCSE 卡组：`"GCSE"`，此时 `yearBand` 可以是 `"10"` 或 `"11"` ⚙ |
@@ -127,22 +127,22 @@
 - **同一套卡组里不能有重复的正面。**
 - **不要填 `serial`。**编号在合并后由我们添加，任何时候都不要手动改。
 - **标题不能重复。**两套社区卡组不能同名。
-- **修改已合并的卡组？**只改文字，不改卡：每张卡和它的编号都要留在原位，也不能加卡。新卡请做成一套新卡组。要删卡或调整顺序，请用[修改一张卡](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml)表单。
+- **修改已合并的卡组？**只改文字，不改卡：每张卡和它的编号都要留在原位，也不能加卡。新卡请做成一套新卡组。要删卡或调整顺序，请用[修改一张卡](https://github.com/heddy-academy/open-academy/issues/new?template=fix.yml)表单。
 - **不要加别的字段。**检查脚本会拒绝它不认识的字段。
 
 ## 短片
 
-一个短片文件指向一个 YouTube 视频，并把它切成若干带时间的片段。每段对应一个话题，写三条要点：`atlas/clips/<科目>/<youtubeId>.json`。可以从 [`examples/clip.example.json`](examples/clip.example.json) 改起，也可以运行 `node atlas/tools/new.mjs clip <youtubeId> --topic <话题编号>`。完整格式见 [`schema/clip.schema.json`](schema/clip.schema.json)。
+一个短片文件指向一个 YouTube 视频，并把它切成若干带时间的片段。每段对应一个话题，写三条要点：`items/clips/<科目>/<youtubeId>.json`。可以从 [`examples/clip.example.json`](examples/clip.example.json) 改起，也可以运行 `node tools/new.mjs clip <youtubeId> --topic <话题编号>`。完整格式见 [`schema/v1/clip.schema.json`](schema/v1/clip.schema.json)。
 
 你不需要做「短片集」，Atlas 会按话题自动把片段分组。
 
 ### 1. 一个视频，一个文件 ⚙
 
-文件名就是视频链接里那 11 个字符的编号（`watch?v=hkBrw2fG75U` → `hkBrw2fG75U.json`）。`title`、`channel`、`channelUrl`、`durationSec` 照 YouTube 上的原样填写。如果这个视频已经在 `atlas/clips/` 里了，就在原文件上修改，不要再建一个。
+文件名就是视频链接里那 11 个字符的编号（`watch?v=hkBrw2fG75U` → `hkBrw2fG75U.json`）。`title`、`channel`、`channelUrl`、`durationSec` 照 YouTube 上的原样填写。如果这个视频已经在 `items/clips/` 里了，就在原文件上修改，不要再建一个。
 
-> ✗ **反例：**`atlas/clips/chem/states-of-matter.json`
+> ✗ **反例：**`items/clips/chem/states-of-matter.json`
 >
-> ✓ **正例：**`atlas/clips/chem/hkBrw2fG75U.json`
+> ✓ **正例：**`items/clips/chem/hkBrw2fG75U.json`
 
 ### 2. 片段要和视频对得上 ⚙
 
@@ -186,8 +186,8 @@
 2. **再由人审读。**五个上学日内，审核人会逐张读卡、逐段看片。可能会在 Pull Request 里请你修改。
 3. **带着你的名字上线。**合并后的内容每周导入一次 aitutors.me。卡组会分配编号，你的 GitHub 用户名会出现在内容页上，也会出现在 README 的「制作者」名单里。
 
-发现已经上线的 Atlas 卡片有错？请用 [修改一张卡](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml) 表单告诉我们。
+发现已经上线的 Atlas 卡片有错？请用 [修改一张卡](https://github.com/heddy-academy/open-academy/issues/new?template=fix.yml) 表单告诉我们。
 
 ## 许可
 
-你在 `atlas/` 下添加的所有内容都按 [CC BY 4.0](LICENSE.md) 发布。任何人都可以再利用（包括商业用途），只要注明制作者。短片文件本身由我们授权，但它指向的视频仍归原作者所有。
+你在本仓库添加的所有内容都按 [CC BY 4.0](LICENSE.md) 发布。任何人都可以再利用（包括商业用途），只要注明制作者。短片文件本身由我们授权，但它指向的视频仍归原作者所有。

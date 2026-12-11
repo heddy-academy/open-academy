@@ -1,0 +1,15 @@
+{
+  "name": "heddy-academy",
+  "owner": { "name": "AI Tutors", "url": "https://aitutors.me" },
+  "metadata": { "description": "The Heddy Open Academy contributor skill", "version": "0.3.0" },
+  "plugins": [
+    {
+      "name": "academy",
+      "source": "./plugin",
+      "description": "Make a deck or clips for the Heddy Open Academy, check it, and open the pull request.",
+      "version": "0.3.0",
+      "category": "education",
+      "strict": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "academy",
+  "displayName": "Heddy Open Academy",
+  "version": "0.3.0",
+  "description": "Make a deck or clips for the Heddy Open Academy (the open aitutors.me Atlas): pick a wanted topic, write the item, run the checker until it is clean, and open the pull request in your name. No API key needed.",
+  "author": { "name": "AI Tutors", "url": "https://aitutors.me" },
+  "homepage": "https://github.com/heddy-academy/open-academy",
+  "repository": "https://github.com/heddy-academy/open-academy",
+  "keywords": ["flashcards", "education", "open-educational-resources", "atlas", "heddy", "aitutors"]
+}

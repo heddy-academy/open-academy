@@ -3,7 +3,7 @@
 **English** · [简体中文](STANDARD.zh-CN.md)
 
 What a good Atlas deck and a good Atlas clip look like. Every rule has a bad and a good example.
-Rules marked ⚙ are checked by `node atlas/tools/atlas-check.mjs`. The rest are checked by a person
+Rules marked ⚙ are checked by `node tools/atlas-check.mjs`. The rest are checked by a person
 who reads every card and watches every chapter.
 
 This Standard describes the **items**, not how to teach with them. It is the same for people and
@@ -23,16 +23,16 @@ in their own aitutors.me account, where nobody else sees them. They never need G
 ## Decks
 
 A deck is one JSON file of 10–20 flashcards on one strand of the UK curriculum:
-`atlas/decks/<subject>/<slug>.json`. Start from [`examples/deck.example.json`](examples/deck.example.json),
-or run `node atlas/tools/new.mjs deck <topicId>`. The full shape is in
-[`schema/deck.schema.json`](schema/deck.schema.json).
+`items/decks/<subject>/<slug>.json`. Start from [`examples/deck.example.json`](examples/deck.example.json),
+or run `node tools/new.mjs deck <topicId>`. The full shape is in
+[`schema/v1/deck.schema.json`](schema/v1/deck.schema.json).
 
 | Field | |
 |---|---|
 | `kind` | `"deck"` |
 | `slug` | lower-case words joined by hyphens, also the file name ⚙ |
 | `subjectCode` | `MATH` `ENLA` `ENLI` `BIOL` `CHEM` `PHYS` `HIST` `GEOG`, and the folder is its lower-case form ⚙ |
-| `strandKey` | the strand of every card's topic, from `atlas/topics/` ⚙ |
+| `strandKey` | the strand of every card's topic, from `topics/` ⚙ |
 | `title` | what a student sees, e.g. "Photosynthesis rate and the starch test, Year 8" |
 | `yearBand` | required: `"7"`, `"8"` or `"9"`. Every card's topic is in that year ⚙ |
 | `stage` | only for GCSE decks: `"GCSE"`, and then `yearBand` may be `"10"` or `"11"` ⚙ |
@@ -145,16 +145,16 @@ phone numbers. Nothing a parent would not want their child to read.
 - **No repeated fronts** in one deck.
 - **No `serial`.** Serial numbers are added after merge. Never edit one by hand.
 - **Unique titles.** No two community decks share a title.
-- **Editing a merged deck?** Change the words, not the cards: keep every card, and its serial, in its place, and add no cards. New cards go in a new deck. To remove or reorder cards, use the [Fix a card](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml) form.
+- **Editing a merged deck?** Change the words, not the cards: keep every card, and its serial, in its place, and add no cards. New cards go in a new deck. To remove or reorder cards, use the [Fix a card](https://github.com/heddy-academy/open-academy/issues/new?template=fix.yml) form.
 - **No other fields.** The checker refuses fields it does not know.
 
 ## Clips
 
 A clip file points at one YouTube video and cuts it into timed chapters. Each chapter belongs to
-one topic and has three key points: `atlas/clips/<subject>/<youtubeId>.json`. Start from
+one topic and has three key points: `items/clips/<subject>/<youtubeId>.json`. Start from
 [`examples/clip.example.json`](examples/clip.example.json), or run
-`node atlas/tools/new.mjs clip <youtubeId> --topic <topicId>`. The full shape is in
-[`schema/clip.schema.json`](schema/clip.schema.json).
+`node tools/new.mjs clip <youtubeId> --topic <topicId>`. The full shape is in
+[`schema/v1/clip.schema.json`](schema/v1/clip.schema.json).
 
 You never make a "clip deck". The Atlas groups chapters by topic for you.
 
@@ -162,11 +162,11 @@ You never make a "clip deck". The Atlas groups chapters by topic for you.
 
 The file name is the 11-character id from the video link (`watch?v=hkBrw2fG75U` → `hkBrw2fG75U.json`).
 Copy `title`, `channel`, `channelUrl` and `durationSec` from YouTube exactly. A video already in
-`atlas/clips/` gets an edit, not a second file.
+`items/clips/` gets an edit, not a second file.
 
-> ✗ **Bad:** `atlas/clips/chem/states-of-matter.json`
+> ✗ **Bad:** `items/clips/chem/states-of-matter.json`
 >
-> ✓ **Good:** `atlas/clips/chem/hkBrw2fG75U.json`
+> ✓ **Good:** `items/clips/chem/hkBrw2fG75U.json`
 
 ### 2. Chapters fit the video ⚙
 
@@ -218,10 +218,10 @@ The channel keeps every right to it; the Atlas plays it from YouTube and credits
    get their serial numbers, and your handle appears on the item and in the README's Makers list.
 
 Spotted a mistake in an Atlas card that is already live? Use the
-[Fix a card](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml) form.
+[Fix a card](https://github.com/heddy-academy/open-academy/issues/new?template=fix.yml) form.
 
 ## Licence
 
-Everything you add under `atlas/` is published under [CC BY 4.0](LICENSE.md). Anyone may reuse it,
+Everything you add to this repository is published under [CC BY 4.0](LICENSE.md). Anyone may reuse it,
 commercially too, as long as they credit the makers. A clip file is ours to license; the video it
 points to stays its owner's.

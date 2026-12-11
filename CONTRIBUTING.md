@@ -19,9 +19,9 @@ Your agent makes the file, a bot checks it, a person reads it, and it goes live 
 - **Adults only.** Teachers, tutors, parents and anyone who knows a subject well. Children make
   cards in their own aitutors.me account, where nobody else sees them, and never need GitHub.
 - **What is open:** card decks and clips. Jotbooks, mind maps and Chinese translations come later.
-- **Pick a topic** from [atlas/WANTED.md](atlas/WANTED.md). Its link opens an issue that claims the
+- **Pick a topic** from [WANTED.md](WANTED.md). Its link opens an issue that claims the
   topic, so two people do not make the same thing.
-- **Read the rules once:** [atlas/STANDARD.md](atlas/STANDARD.md). It is short, with an example of
+- **Read the rules once:** [STANDARD.md](STANDARD.md). It is short, with an example of
   each rule.
 - **You need** a GitHub account, [git](https://git-scm.com), [Node 18 or later](https://nodejs.org)
   and the [GitHub CLI](https://cli.github.com) (`gh`).
@@ -29,10 +29,10 @@ Your agent makes the file, a bot checks it, a person reads it, and it goes live 
 ## With Claude Code
 
 ```bash
-claude plugin marketplace add maggielovelace/aitutors-plugin
-claude plugin install flashcards@aitutors-me
-gh repo fork maggielovelace/aitutors-plugin --clone
-cd aitutors-plugin && claude
+claude plugin marketplace add heddy-academy/open-academy
+claude plugin install academy@heddy-academy
+gh repo fork heddy-academy/open-academy --clone
+cd open-academy && claude
 ```
 
 Then ask, for example:
@@ -46,27 +46,27 @@ your name goes on it.
 ## With Codex
 
 ```bash
-codex plugin marketplace add https://github.com/maggielovelace/aitutors-plugin
-codex plugin add flashcards@aitutors-me
-gh repo fork maggielovelace/aitutors-plugin --clone
-cd aitutors-plugin && codex
+codex plugin marketplace add https://github.com/heddy-academy/open-academy
+codex plugin add academy@heddy-academy
+gh repo fork heddy-academy/open-academy --clone
+cd open-academy && codex
 ```
 
 Then ask: *use the atlas skill to make an Atlas deck: Year 8 biology, photosynthesis*.
 
 ## By hand
 
-1. Fork the repo and clone your fork: `gh repo fork maggielovelace/aitutors-plugin --clone`.
+1. Fork the repo and clone your fork: `gh repo fork heddy-academy/open-academy --clone`.
 2. Make a branch: `git switch -c atlas/my-deck`.
-3. Start a file. Either copy one from [`atlas/examples/`](atlas/examples/) or scaffold it:
+3. Start a file. Either copy one from [`examples/`](examples/) or scaffold it:
    ```bash
-   node atlas/tools/new.mjs deck b15 --by your-github-handle
-   node atlas/tools/new.mjs clip hkBrw2fG75U --topic c1 --by your-github-handle
+   node tools/new.mjs deck b15 --by your-github-handle
+   node tools/new.mjs clip hkBrw2fG75U --topic c1 --by your-github-handle
    ```
-   Decks go in `atlas/decks/<subject>/<slug>.json`, clips in `atlas/clips/<subject>/<youtubeId>.json`.
+   Decks go in `items/decks/<subject>/<slug>.json`, clips in `items/clips/<subject>/<youtubeId>.json`.
 4. Fill it in, then check it until the last line says **All clean.**:
    ```bash
-   node atlas/tools/atlas-check.mjs --changed
+   node tools/atlas-check.mjs --changed
    ```
    `✓` passed, `!` a warning that does not block, `✗` must be fixed.
 5. Commit, push, and open a pull request. The template asks for a few lines and a short checklist.
@@ -84,20 +84,20 @@ One item per pull request.
    Clips join the clip catalogue, grouped by topic. Your GitHub handle appears on the item and in the
    README's Makers list.
 
-Everything under `atlas/` is published under [CC BY 4.0](atlas/LICENSE.md). By opening the pull
+Everything in this repository is published under [CC BY 4.0](LICENSE.md). By opening the pull
 request you agree to that, and confirm the work is your own.
 
 ## Fixing a card
 
 Spotted a mistake in a live Atlas card? Use the
-[Fix a card](https://github.com/maggielovelace/aitutors-plugin/issues/new?template=fix.yml) form,
+[Fix a card](https://github.com/heddy-academy/open-academy/issues/new?template=fix.yml) form,
 or the **Suggest a fix** link on the card at aitutors.me. If you want your agent to make the fix,
 give it the issue number: the `atlas` skill knows what to do.
 
 ## Anything else
 
-A pull request from a fork may only change `atlas/decks/` and `atlas/clips/`; the check fails
+A pull request from a fork may only change `items/decks/` and `items/clips/`; the check fails
 anything else. For the tools, the Standard, the README or the plugins, please
-[open an issue](https://github.com/maggielovelace/aitutors-plugin/issues/new/choose) first.
+[open an issue](https://github.com/heddy-academy/open-academy/issues/new/choose) first.
 
 Questions: [hello@aitutors.me](mailto:hello@aitutors.me).

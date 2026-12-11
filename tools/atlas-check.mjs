@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// atlas-check — checks Atlas decks and clips against atlas/STANDARD.md.
+// atlas-check — checks Atlas decks and clips against STANDARD.md.
 //
-//   node atlas/tools/atlas-check.mjs <file> [<file> …]   check these files
-//   node atlas/tools/atlas-check.mjs --changed           files that differ from origin/main
-//   node atlas/tools/atlas-check.mjs --all               every deck and clip in atlas/
+//   node tools/atlas-check.mjs <file> [<file> …]   check these files
+//   node tools/atlas-check.mjs --changed           files that differ from origin/main
+//   node tools/atlas-check.mjs --all               every deck and clip in items/
 //
 //   --root <repo> --base <ref>                           check another checkout (CI: the PR) against a ref
 //
@@ -117,7 +117,7 @@ const CARD_KEYS = ['front', 'back', 'hint', 'extra', 'misconception', 'taxonomyN
 
 function checkDeck(deck, path, r, ctx) {
   const where = rel(path);
-  const inTree = where.startsWith('atlas/decks/');
+  const inTree = where.startsWith('items/decks/');
   unknownKeys(deck, DECK_KEYS, '', r);
 
   // Identity
@@ -132,7 +132,7 @@ function checkDeck(deck, path, r, ctx) {
   if (!SUBJECTS.includes(deck.subjectCode)) {
     r.error(`subjectCode must be one of ${SUBJECTS.join(' ')}`);
   } else if (inTree && basename(dirname(path)) !== deck.subjectCode.toLowerCase()) {
-    r.error(`a ${deck.subjectCode} deck lives in atlas/decks/${deck.subjectCode.toLowerCase()}/`);
+    r.error(`a ${deck.subjectCode} deck lives in items/decks/${deck.subjectCode.toLowerCase()}/`);
   }
   if (!isText(deck.strandKey)) r.error('strandKey is required (the strand of the cards\' topics)');
   if (!isText(deck.title)) r.error('title is required');
@@ -219,7 +219,7 @@ function checkDeck(deck, path, r, ctx) {
 
     if (isText(card.taxonomyNode)) {
       const t = topics().get(card.taxonomyNode);
-      if (!t) { r.error(`${n} · taxonomyNode "${card.taxonomyNode}" is not in atlas/topics/`); return; }
+      if (!t) { r.error(`${n} · taxonomyNode "${card.taxonomyNode}" is not in topics/`); return; }
       nodes.add(t.id);
       topicYears.add(t.year);
       if (SUBJECTS.includes(deck.subjectCode) && t.subject !== deck.subjectCode) {
@@ -302,7 +302,7 @@ const CHAPTER_KEYS = ['topicId', 'startSec', 'endSec', 'keyPoints'];
 
 function checkClip(clip, path, r, ctx) {
   const where = rel(path);
-  const inTree = where.startsWith('atlas/clips/');
+  const inTree = where.startsWith('items/clips/');
   unknownKeys(clip, CLIP_KEYS, '', r);
 
   if (typeof clip.youtubeId !== 'string' || !YOUTUBE_ID.test(clip.youtubeId)) {
@@ -315,7 +315,7 @@ function checkClip(clip, path, r, ctx) {
   if (!CLIP_SUBJECTS.includes(clip.subjectCode)) {
     r.error(`subjectCode must be one of ${CLIP_SUBJECTS.join(' ')} (English literature clips use ENLA)`);
   } else if (inTree && basename(dirname(path)) !== clip.subjectCode.toLowerCase()) {
-    r.error(`a ${clip.subjectCode} clip lives in atlas/clips/${clip.subjectCode.toLowerCase()}/`);
+    r.error(`a ${clip.subjectCode} clip lives in items/clips/${clip.subjectCode.toLowerCase()}/`);
   }
   for (const f of ['title', 'channel']) if (!isText(clip[f])) r.error(`${f} is required`);
   textChecks('title', clip.title, r);
@@ -343,7 +343,7 @@ function checkClip(clip, path, r, ctx) {
     if (!ch || typeof ch !== 'object' || Array.isArray(ch)) { r.error(`${n} is not an object`); return; }
     unknownKeys(ch, CHAPTER_KEYS, `${n} · `, r);
     const t = topics().get(ch.topicId);
-    if (!t) r.error(`${n} · topicId ${JSON.stringify(ch.topicId)} is not in atlas/topics/`);
+    if (!t) r.error(`${n} · topicId ${JSON.stringify(ch.topicId)} is not in topics/`);
     else {
       if (ids.includes(t.id)) r.error(`${n} · topic ${t.id} already has a chapter in this video; time each topic once`);
       ids.push(t.id);
@@ -382,7 +382,7 @@ function indexTree() {
   const slugPaths = new Map();
   const clipPaths = new Map();
   const titlePaths = new Map();
-  for (const p of jsonFiles(join(contentDir(), 'atlas', 'decks'))) {
+  for (const p of jsonFiles(join(contentDir(), 'items', 'decks'))) {
     const k = basename(p, '.json');
     slugPaths.set(k, [...(slugPaths.get(k) ?? []), rel(p)]);
     try {
@@ -393,7 +393,7 @@ function indexTree() {
       }
     } catch { /* a broken file is reported when it is checked */ }
   }
-  for (const p of jsonFiles(join(contentDir(), 'atlas', 'clips'))) {
+  for (const p of jsonFiles(join(contentDir(), 'items', 'clips'))) {
     const k = basename(p, '.json');
     clipPaths.set(k, [...(clipPaths.get(k) ?? []), rel(p)]);
   }
@@ -417,10 +417,10 @@ export function checkFile(path, tree = indexTree()) {
   const where = rel(path);
   r.kind = item.kind;
   if (item.kind === 'deck') {
-    if (where.startsWith('atlas/clips/')) r.error('a deck file belongs in atlas/decks/');
+    if (where.startsWith('items/clips/')) r.error('a deck file belongs in items/decks/');
     checkDeck(item, path, r, ctx);
   } else if (item.kind === 'clip') {
-    if (where.startsWith('atlas/decks/')) r.error('a clip file belongs in atlas/clips/');
+    if (where.startsWith('items/decks/')) r.error('a clip file belongs in items/clips/');
     checkClip(item, path, r, ctx);
   } else {
     r.error('kind must be "deck" or "clip"');
@@ -431,7 +431,7 @@ export function checkFile(path, tree = indexTree()) {
 /** Resolve the command line into a list of files to check. */
 export function targets(argv) {
   if (argv.includes('--all')) {
-    return [...jsonFiles(join(contentDir(), 'atlas', 'decks')), ...jsonFiles(join(contentDir(), 'atlas', 'clips'))];
+    return [...jsonFiles(join(contentDir(), 'items', 'decks')), ...jsonFiles(join(contentDir(), 'items', 'clips'))];
   }
   if (argv.includes('--changed')) {
     return changedFiles()
@@ -451,7 +451,7 @@ const paint = (code, s) => (useColour ? `\x1b[${code}m${s}\x1b[0m` : s);
 export function print(reports) {
   const gh = process.env.GITHUB_ACTIONS === 'true';
   for (const r of reports) {
-    console.log(paint('1', r.path.replace(/^atlas\//, '')));
+    console.log(paint('1', r.path.replace(/^items\//, '')));
     if (r.errors.length === 0) r.oks.forEach((m) => console.log(`${paint('32', '✓')} ${m}`));
     r.warnings.forEach((m) => console.log(`${paint('33', '!')} ${m}`));
     r.errors.forEach((m) => console.log(`${paint('31', '✗')} ${m}`));
@@ -472,7 +472,7 @@ export function print(reports) {
 function main() {
   const argv = configure(process.argv.slice(2));
   if (argv.includes('--help') || argv.includes('-h') || argv.length === 0) {
-    console.log('Usage: node atlas/tools/atlas-check.mjs [--root <repo>] [--base <ref>] <file…> | --changed | --all');
+    console.log('Usage: node tools/atlas-check.mjs [--root <repo>] [--base <ref>] <file…> | --changed | --all');
     process.exit(argv.length === 0 ? 1 : 0);
   }
   let files;

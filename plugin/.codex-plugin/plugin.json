@@ -1,0 +1,24 @@
+{
+  "name": "academy",
+  "version": "0.3.0",
+  "description": "Make a deck or clips for the Heddy Open Academy (the open aitutors.me Atlas), check it, and open the pull request.",
+  "author": { "name": "AI Tutors", "email": "hello@aitutors.me", "url": "https://aitutors.me" },
+  "homepage": "https://github.com/heddy-academy/open-academy",
+  "repository": "https://github.com/heddy-academy/open-academy.git",
+  "license": "CC-BY-4.0",
+  "keywords": ["flashcards", "education", "open-educational-resources", "atlas", "heddy"],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "Heddy Open Academy",
+    "shortDescription": "Make a deck or clips for the open Academy and open the pull request",
+    "longDescription": "Walks the whole trip to a Heddy Open Academy pull request: pick a wanted topic, scaffold the file with tools/new.mjs, write it to the Standard, run tools/atlas-check.mjs until it is clean, show you the item, and open the pull request with the template filled in. Format and checks only; no tutoring logic.",
+    "developerName": "AI Tutors",
+    "category": "Education",
+    "capabilities": ["Content Generation", "Structured Output"],
+    "websiteURL": "https://aitutors.me/atlas",
+    "defaultPrompt": ["academy: make a deck for a wanted Year 8 biology topic", "academy: add clips for this YouTube video"],
+    "brandColor": "#001537",
+    "composerIcon": "../logo.png",
+    "logo": "../logo.png"
+  }
+}

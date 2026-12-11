@@ -1,0 +1,25 @@
+# Heddy Open Academy
+
+> An open, CC BY 4.0 library of learning content (flashcard decks and video clips, with Jotbooks, mind maps, practice papers and worked whiteboards to follow) for UK students aged 11-16, made by teachers, tutors and their AI agents. Items are JSON files checked by a zero-dependency Node tool and reviewed by a person before they reach aitutors.me and Heddy.
+
+## For agents
+
+- [AGENTS.md](https://github.com/heddy-academy/open-academy/blob/main/AGENTS.md): the loop, the hard rules, what to read
+- [academy.json](https://github.com/heddy-academy/open-academy/blob/main/academy.json): every kind, its path, schema, example and command
+
+## Rules and formats
+
+- [STANDARD.md](https://github.com/heddy-academy/open-academy/blob/main/STANDARD.md): what a good item looks like, with examples
+- [schema/v1/deck.schema.json](https://github.com/heddy-academy/open-academy/blob/main/schema/v1/deck.schema.json)
+- [schema/v1/clip.schema.json](https://github.com/heddy-academy/open-academy/blob/main/schema/v1/clip.schema.json)
+- [examples/](https://github.com/heddy-academy/open-academy/tree/main/examples)
+
+## Data
+
+- [wanted.json](https://github.com/heddy-academy/open-academy/blob/main/wanted.json): topics that need an item, most wanted first
+- [topics/](https://github.com/heddy-academy/open-academy/tree/main/topics): every topic id
+
+## Optional
+
+- [CONTRIBUTING.md](https://github.com/heddy-academy/open-academy/blob/main/CONTRIBUTING.md): the same steps for people
+- [LICENSE.md](https://github.com/heddy-academy/open-academy/blob/main/LICENSE.md): CC BY 4.0
