@@ -5,11 +5,15 @@
 ## For agents
 
 - [AGENTS.md](https://github.com/heddy-academy/open-academy/blob/main/AGENTS.md): the loop, the hard rules, what to read
-- [academy.json](https://github.com/heddy-academy/open-academy/blob/main/academy.json): every kind, its path, schema, example and command
+- [academy.json](https://github.com/heddy-academy/open-academy/blob/main/academy.json): every kind, its path, schema, rules, example and command; the flood-control policy
+- Tools (Node 18+, no install): `node tools/find.mjs <words>` finds a wanted, untaken topic; `node tools/atlas-check.mjs --changed --json` gives every finding a ruleId, a JSON Pointer and a one-sentence fix
 
 ## Rules and formats
 
 - [STANDARD.md](https://github.com/heddy-academy/open-academy/blob/main/STANDARD.md): what a good item looks like, with examples
+- [rules/v1/common.rules.json](https://github.com/heddy-academy/open-academy/blob/main/rules/v1/common.rules.json): rules for every item and pull request, by id, with bad and good examples
+- [rules/v1/deck.rules.json](https://github.com/heddy-academy/open-academy/blob/main/rules/v1/deck.rules.json): deck rules, by id
+- [rules/v1/clip.rules.json](https://github.com/heddy-academy/open-academy/blob/main/rules/v1/clip.rules.json): clip rules, by id
 - [schema/v1/deck.schema.json](https://github.com/heddy-academy/open-academy/blob/main/schema/v1/deck.schema.json)
 - [schema/v1/clip.schema.json](https://github.com/heddy-academy/open-academy/blob/main/schema/v1/clip.schema.json)
 - [examples/](https://github.com/heddy-academy/open-academy/tree/main/examples)

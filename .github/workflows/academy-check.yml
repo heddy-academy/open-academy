@@ -17,7 +17,7 @@ name: Academy check
 
 on:
   pull_request:
-    paths: ["items/**", "tools/**", "schema/**", "topics/**", "examples/**", ".github/**"]
+    paths: ["items/**", "tools/**", "schema/**", "rules/**", "topics/**", "examples/**", "STANDARD*.md", "academy.json", ".github/**"]
 
 permissions:
   contents: read
@@ -57,15 +57,35 @@ jobs:
         with:
           node-version: 20
 
-      # A fork may only add or edit items/decks/** and items/clips/**.
+      # A fork may only add or edit ONE item, in items/decks/** or items/clips/**
+      # (rule ids PR-ONE-ITEM, PR-SCOPE, PR-CHECKS, PR-DELETE).
       # Branches in this repo belong to maintainers, so they skip it.
       - name: Scope
         env:
           ALLOW_ALL: ${{ github.event.pull_request.head.repo.fork && '0' || '1' }}
         run: node trusted/tools/scope-check.mjs --root pr --base "$BASE_SHA"
 
+      # Flood control: at most academy.json policy.maxOpenPrsPerAuthor open pull requests per
+      # author (PR-TOO-MANY-OPEN). Listing pull requests needs only the read-only token.
+      # Maintainers' branches skip it.
+      - name: Open pull requests per author
+        if: always() && github.event.pull_request.head.repo.fork
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node trusted/tools/pr-limit.mjs "$AUTHOR" --repo "$GITHUB_REPOSITORY"
+
+      # Prints the usual ✓ ! ✗ lines, and writes the same findings as JSON (rule id, pointer,
+      # fix) into the job summary in a collapsed block, for an agent reading the checks page.
       - name: Check changed decks and clips
+        if: always()
         run: node trusted/tools/atlas-check.mjs --root pr --base "$BASE_SHA" --changed
+
+      # A maintainer branch may change the tools, so run ITS self-test and rules drift check.
+      # Never for forks: their tools are not run.
+      - name: Self-test the tools (maintainer branches)
+        if: always() && !github.event.pull_request.head.repo.fork
+        run: node pr/tools/selftest.mjs && node pr/tools/rules-check.mjs
 
       - name: Decide labels
         id: label

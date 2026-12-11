@@ -9,6 +9,12 @@
   "madeBy": [
     "maggielovelace"
   ],
+  "assistedBy": [
+    "claude-code"
+  ],
+  "sources": [
+    "https://www.bbc.co.uk/bitesize/subjects/zng4d2p"
+  ],
   "cards": [
     {
       "front": "As light intensity rises, what happens to the rate of photosynthesis until another factor limits it?",

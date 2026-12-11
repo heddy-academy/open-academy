@@ -22,7 +22,8 @@ One branch, one item. Never commit to `main`.
 Check, commit and push. Do not create the branch again here.
 
 ```bash
-node tools/atlas-check.mjs --changed --base upstream/main   # must end with "All clean."
+node tools/atlas-check.mjs --changed --base upstream/main --json   # must say "ok": true
+node tools/atlas-check.mjs --changed --base upstream/main          # the plain output, for the template
 git add items/decks/<subject>/<slug>.json          # or items/clips/<subject>/<id>.json
 git commit -m "feat(atlas): <title> deck"          # or "feat(atlas): clips for <video title>"
 git push -u origin HEAD
@@ -45,16 +46,20 @@ Fill every line of the template:
 
 - **Kind**, **File** and **Topics** (the topic ids you used).
 - **Wanted item or claim issue:** the wanted topic, or the issue number if one was opened.
-- **Made with:** the agent you are.
-- Tick each checklist box only if it is true. The user confirms the adult and licence line.
+- **Made with:** the agent you are. **assistedBy:** the same value as in the file.
+- Tick each checklist box only if it is true. The user ticks "I (a person) read every card or chapter",
+  and confirms the adult and licence line. Never tick those for them.
 - Paste the full `atlas-check --changed` output in the last block.
 
 Give the user the pull request link when it is open.
 
 ## After it is open
 
-- The **Atlas check** runs on the pull request. If it fails, read its log, fix the file, and push
-  again to the same branch.
+- The **Academy check** runs on the pull request. If it fails, open the job summary: the
+  "JSON for agents" block has every finding with its `ruleId`, `pointer` and `fix`. Fix the file and
+  push again to the same branch.
+- The check also refuses a pull request with more than one item (`PR-ONE-ITEM`), and a fourth open
+  pull request by the same person (`PR-TOO-MANY-OPEN`).
 - The owner reads every card and watches every chapter, within five school days. Answer their
   comments by changing the file and pushing. Do not open a second pull request.
 - After merge, a weekly import adds serial numbers to deck files. Pull before editing again.

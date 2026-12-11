@@ -1,0 +1,128 @@
+[
+  {
+    "id": "CLIP-YOUTUBE-ID",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "youtubeId is the 11-character id from the video link.",
+    "bad": "\"youtubeId\": \"https://youtu.be/hkBrw2fG75U\"",
+    "good": "\"youtubeId\": \"hkBrw2fG75U\"",
+    "standard": "#clip-one-video"
+  },
+  {
+    "id": "CLIP-FILE-NAME",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "The file name is the video id.",
+    "bad": "items/clips/chem/states-of-matter.json",
+    "good": "items/clips/chem/hkBrw2fG75U.json",
+    "standard": "#clip-one-video"
+  },
+  {
+    "id": "CLIP-DUPLICATE-VIDEO",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "One video has one file; a video already in items/clips/ gets an edit.",
+    "bad": "a second file for the same video",
+    "good": "an edit to the existing file",
+    "standard": "#clip-one-video"
+  },
+  {
+    "id": "CLIP-SUBJECT",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "subjectCode is one of MATH ENLA BIOL CHEM PHYS HIST GEOG (English literature uses ENLA), and the folder is its lower-case form.",
+    "bad": "\"subjectCode\": \"ENLI\"",
+    "good": "\"subjectCode\": \"ENLA\" in items/clips/enla/",
+    "standard": "#clips"
+  },
+  {
+    "id": "CLIP-VIDEO-DETAILS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "title, channel, channelUrl (https://www.youtube.com/@…), durationSec (whole seconds) and any uploadDate (a real, past YYYY-MM-DD) are copied from YouTube.",
+    "bad": "\"durationSec\": \"4:22\"",
+    "good": "\"durationSec\": 262",
+    "standard": "#clip-one-video"
+  },
+  {
+    "id": "CLIP-CHAPTERS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A clip lists at least one chapter object.",
+    "bad": "\"chapters\": []",
+    "good": "one chapter per topic the video teaches",
+    "standard": "#clips"
+  },
+  {
+    "id": "CLIP-CHAPTER-LENGTH",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Each chapter runs 30 seconds to 15 minutes, in whole seconds.",
+    "bad": "a chapter from 0:00 to 0:20",
+    "good": "a chapter from 0:40 to 3:32",
+    "standard": "#clip-chapters"
+  },
+  {
+    "id": "CLIP-CHAPTER-ORDER",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Chapters are in order, do not overlap, and end by the end of the video.",
+    "bad": "one chapter 0:00–0:40, the next starting at 0:10",
+    "good": "0:40–3:32, then 3:32–6:10",
+    "standard": "#clip-chapters"
+  },
+  {
+    "id": "CLIP-CHAPTER-TOPIC",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "topicId is a real topic id in the clip's subject.",
+    "bad": "\"topicId\": \"states of matter\"",
+    "good": "\"topicId\": \"c1\"",
+    "standard": "#clip-topics"
+  },
+  {
+    "id": "CLIP-CHAPTER-TOPIC-ONCE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Each topic is timed once per video.",
+    "bad": "two chapters on c1",
+    "good": "one chapter on c1, one on c2",
+    "standard": "#clip-topics"
+  },
+  {
+    "id": "CLIP-KEY-POINTS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Each chapter has exactly three key points, none empty.",
+    "bad": "two key points",
+    "good": "three short sentences",
+    "standard": "#clip-key-points"
+  },
+  {
+    "id": "CLIP-KEY-POINT-LENGTH",
+    "severity": "warn",
+    "checkedBy": "bot",
+    "rule": "A key point is one short sentence (200 characters or fewer).",
+    "bad": "a paragraph summarising the video",
+    "good": "\"Melting and boiling take in energy to overcome the forces between particles.\"",
+    "standard": "#clip-key-points"
+  },
+  {
+    "id": "CLIP-CLASSROOM-FIT",
+    "severity": "block",
+    "checkedBy": "person",
+    "rule": "Accurate for the UK curriculum, clear sound, no adverts dressed as content, safe for an 11-year-old.",
+    "bad": "a reaction video with a few seconds of science in it",
+    "good": "a short explainer from a teaching channel",
+    "standard": "#clip-classroom"
+  },
+  {
+    "id": "CLIP-OWNERS-RIGHTS",
+    "severity": "block",
+    "checkedBy": "person",
+    "rule": "A clip file holds a link and chapter notes; the video is never downloaded, re-uploaded or re-hosted.",
+    "bad": "a link to a re-upload of someone else's video",
+    "good": "the channel's own upload",
+    "standard": "#clip-owners"
+  }
+]
