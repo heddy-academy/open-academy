@@ -2,7 +2,7 @@
 
 [English](STANDARD.md) · **简体中文**
 
-这份标准说明一套好的 Atlas 卡组、一条好的 Atlas 短片应该是什么样子。每条规则都配有反例和正例。标 ⚙ 的规则由 `node tools/atlas-check.mjs` 自动检查，其余由审核人逐张读卡、逐段看片来把关。
+这份标准说明一套好的 Atlas 卡组、一条好的 Atlas 短片、一本好的批注本和一张好的思维导图应该是什么样子。每条规则都配有反例和正例。标 ⚙ 的规则由 `node tools/atlas-check.mjs` 自动检查，其余由审核人逐张读卡、逐条读批注、逐段看片来把关。
 
 本标准只描述**内容本身**，不涉及怎么用它来教。人和 AI 助手都按同一套标准来做。
 
@@ -11,6 +11,7 @@
 - [谁可以参与](#谁可以参与)
 - [卡组](#卡组)
 - [短片](#短片)
+- [批注本和思维导图](#jotbooks-and-mind-maps)
 - [每份内容都要遵守](#every-item)
 - [Pull Request 规则](#pull-requests)
 - [提交 Pull Request 之后](#提交-pull-request-之后)
@@ -204,15 +205,109 @@
 
 短片文件里只有一个链接和你写的片段说明。绝不下载、重新上传或转存视频。频道保留对视频的全部权利；Atlas 从 YouTube 播放视频，并注明频道。
 
+<a id="jotbooks-and-mind-maps"></a>
+## 批注本和思维导图
+
+**批注本**（Jotbook）是一个科目、一个年级的一组简短笔记，每条叫一条批注（jot）。**思维导图**（Mind map）是几条简短的批注，排成一个或几个故事：每个故事是一棵由节点组成的树，每个节点显示一条批注。批注本也可以带上自己的故事板（kind 写 `"jotbook_map"`）。在 Atlas 上，学生可以阅读，也可以收录一份到自己的批注本里。
+
+一份内容一个文件：批注本放在 `items/jotbooks/<科目>/<slug>.json`，思维导图放在 `items/maps/<科目>/<slug>.json`。可以从 [`examples/jotbook.example.json`](examples/jotbook.example.json) 开始。完整格式见 [`schema/v1/item.schema.json`](schema/v1/item.schema.json)（格式 `atlas-item/1`，和创作者的 AI 助手从网站上提交时 aitutors.me 读取的格式相同）。
+
+<a id="jotbook-kinds"></a>
+### 1. 选对类型 ⚙
+
+| kind | 包含 | 放在 |
+|---|---|---|
+| `"jotbook"` | 只有批注，没有故事 | `items/jotbooks/` |
+| `"jotbook_map"` | 批注加一个故事板（一个或多个故事） | `items/jotbooks/` |
+| `"map"` | 思维导图：简短的批注，至少一个故事 | `items/maps/` |
+
+> ✗ **反例：**`"kind": "jotbook"`，却带了 `stories`。
+>
+> ✓ **正例：**`"kind": "jotbook_map"`，带 `stories`。
+
+<a id="jotbook-identity"></a>
+### 2. 标题、科目、年级和话题 ⚙
+
+- `title`：最多 80 个字符。
+- `subject`：七个科目之一的代码：`MATH`、`ENLA`、`BIOL`、`CHEM`、`PHYS`、`HIST`、`GEOG`。文件夹用同一个代码的小写（`items/jotbooks/biol/`）。
+- `year`：学校年级，3 到 13 的整数。
+- `topic`：只用于 7 到 11 年级，填 [`topics/`](topics/) 里同一科目、同一年级的话题编号；其他情况填 `null`。可以用 `node tools/find.mjs <关键词>` 查找。
+
+> ✗ **反例：**`"subject": "Science"`、`"year": "KS3"`，或者 4 年级的内容填了话题。
+>
+> ✓ **正例：**`"subject": "BIOL"`、`"year": 8`、`"topic": "b15"`。
+
+<a id="jotbook-jots"></a>
+### 3. 批注 ⚙
+
+每条批注有一个 `ref`（例如 `"j1"`，在文件里只用一次），还要有 `title` 或 `body`，或两者都有。`kind` 是 `simple`、`example`、`watch_out`、`ask`、`mine` 之一（默认 `simple`）；`colour` 是 `navy`、`green`、`blue`、`violet`、`amber`、`red` 之一，或 `null`；最多六个 `tags`。如果批注来自一本书或一个视频，用文字在 `from` 里写明：`{ "source": "课本名称", "page": 42 }` 或 `{ "source": "视频标题", "at": "4:31" }`。
+
+> ✗ **反例：**`"from": "https://…"`，或者两条批注都叫 `"j1"`。
+>
+> ✓ **正例：**`"from": { "source": "Class textbook, Biology Year 8", "page": 42 }`
+
+<a id="jotbook-stories"></a>
+### 4. 故事是一棵树 ⚙
+
+一个故事有 `title` 和一组 `nodes`。每个节点有 `ref`、它显示的 `jot`，以及 `parent`（同一个故事里的另一个节点，或 `null`）。恰好一个节点的 `parent` 是 `null`；不能绕成环，同一条批注在一个故事里最多出现一次。`links` 连接同一个故事里的两个节点，可以带一个简短的说明。`crossLinks` 连接两个故事的节点：`{ "from": "s1/n3", "to": "s2/n1" }`。
+
+> ✗ **反例：**两个节点的 `"parent"` 都是 `null`，或者某个节点的 `jot` 在文件里找不到。
+>
+> ✓ **正例：**一个根节点，其他节点都在它下面，每个 `jot` 都是 `jots` 里的一个 ref。
+
+<a id="jotbook-limits"></a>
+### 5. 上限 ⚙
+
+最多 300 条批注、12 个故事、一共 400 个节点，文件不超过 1 MB。批注标题最多 120 个字符，正文最多 1,200 个字符；思维导图里的批注正文最多 280 个字符，这样一张卡片放得下。故事标题最多 80 个字符。
+
+> ✗ **反例：**思维导图里一条批注写了一整段。
+>
+> ✓ **正例：**"Warmer speeds the reactions up; too hot and the enzymes stop working."
+
+<a id="jotbook-no-links"></a>
+### 6. 纯文字，不放链接 ⚙
+
+任何地方都不能有网址，也不能有 HTML 或其他标记。来源用文字写在 `from` 里。
+
+> ✗ **反例：**"Read more at www.example.org"，或 "Plants `<b>`make`</b>` glucose"。
+>
+> ✓ **正例：**"Plants make glucose"，并在 `from` 里写明课本和页码。
+
+<a id="jotbook-no-names"></a>
+### 7. 自己的作品，不含个人信息 ⚙
+
+批注本和思维导图是成年人自己的作品，写给所有人看。绝不能是孩子的笔记，也绝不能出现孩子或任何人的名字。检查脚本会拒绝邮箱地址或电话号码、"my pupil"、"my daughter" 之类说法后面跟着的名字、邮编、@用户名，以及学校名称。
+
+> ✗ **反例：**"My pupil Sam always mixes these up."
+>
+> ✓ **正例：**"Many students mix these up."
+
+<a id="jotbook-own-words"></a>
+### 8. 用自己的话 ⚙
+
+批注要自己写。简短的引用没问题；超过 25 个词的引用会收到提醒，审核人会仔细看。绝不能照抄课本或复习资料的整页内容。
+
+> ✗ **反例：**把课本的一段加上引号贴进批注里。
+>
+> ✓ **正例：**用自己的话写出这个意思，并在 `from` 里写明在哪里读到的。
+
+<a id="jotbook-file"></a>
+### 9. 文件本身 ⚙
+
+- 文件放在对应类型和科目的文件夹里，文件名用小写字母和连字符：`items/jotbooks/biol/photosynthesis-limiting-factors.json`。
+- `madeBy` 填你的 GitHub 用户名（见[制作者是人](#made-by)）；如果有 AI 助手帮忙，在 `assistedBy` 里写上它的名字。
+- `"licence": "CC-BY-4.0"`。
+- 不要写 `key`：合并之后，每周导入时会写上（例如 `CJ-BIOL-Y8-G001`）。文件改动后会成为新的一版，有新的编号；收录过旧版的人，手里的还是旧版。
+
 <a id="every-item"></a>
 ## 每份内容都要遵守
 
-下面的规则对卡组和短片都适用。
+下面的规则对每一类内容都适用。
 
 <a id="item-format"></a>
 ### 一个 JSON 对象，只用已知字段 ⚙
 
-文件里是一个 JSON 对象，`kind` 是 `"deck"` 或 `"clip"`，放在对应的文件夹里，只使用 schema 里列出的字段。短片也可以带 `sources` 和 `assistedBy`。
+文件里是一个 JSON 对象，`kind` 是已开放的类型之一（`"deck"`、`"clip"`、`"jotbook"`、`"jotbook_map"` 或 `"map"`），放在对应的文件夹里，只使用 schema 里列出的字段。卡组和短片也可以带 `sources` 和 `assistedBy`；批注本和思维导图可以带 `assistedBy`。
 
 > ✗ **反例：**`"kind": "flashcards"`，或者 schema 里没有的字段，比如 `"notes"`。
 >
@@ -230,7 +325,7 @@
 <a id="assisted-by"></a>
 ### 借助 AI 助手制作 ⚙
 
-`madeBy` 里永远是人。如果有 AI 助手帮忙，就在 `assistedBy` 里写上它的名字：一到三个简短的名字，例如 `"claude-code"` 或 `"codex"`。这不会降低标准：检查一样，审核人也一样逐张读卡。填了 `assistedBy` 的内容，`sources` 里至少要列一个来源网页，而且必须在 [`academy.json`](academy.json) 的 `sourcesAllowed` 允许的网站上（BBC Bitesize、Oak National Academy），方便审核人快速核对事实。
+`madeBy` 里永远是人。如果有 AI 助手帮忙，就在 `assistedBy` 里写上它的名字：一到三个简短的名字，例如 `"claude-code"` 或 `"codex"`。这不会降低标准：检查一样，审核人也一样逐张读卡。填了 `assistedBy` 的卡组或短片，`sources` 里至少要列一个来源网页，而且必须在 [`academy.json`](academy.json) 的 `sourcesAllowed` 允许的网站上（BBC Bitesize、Oak National Academy），方便审核人快速核对事实。批注本和思维导图不放链接，所以用文字在每条批注的 `from` 里写明来源。
 
 > ✗ **反例：**`"assistedBy": ["claude-code"]`，但没有 `sources`。
 >
@@ -259,18 +354,18 @@
 
 每份内容都由一位审核人读完，所以机器人会先帮忙守住审核时间。
 
-- **一个 Pull Request 只放一份内容** ⚙ —— 一个卡组文件或一个短片文件。两份内容就开两个 Pull Request。
-- **只改内容** ⚙ —— 来自 fork 的 Pull Request 只能新增或修改 `items/decks/`、`items/clips/` 里的文件，不能删除（请开 issue）。改检查工具需要仓库所有者处理。
+- **一个 Pull Request 只放一份内容** ⚙ —— 一个卡组、短片、批注本或思维导图文件。两份内容就开两个 Pull Request。
+- **只改内容** ⚙ —— 来自 fork 的 Pull Request 只能新增或修改 `items/decks/`、`items/clips/`、`items/jotbooks/`、`items/maps/` 里的文件，不能删除（请开 issue）。改检查工具需要仓库所有者处理。
 - **每人最多同时开三个 Pull Request** ⚙ —— 上限是 [`academy.json`](academy.json) 里的 `policy.maxOpenPrsPerAuthor`。等一个关闭后再开下一个。
 - **征集话题优先** ⚙ —— 新内容如果在 [`wanted.json`](wanted.json) 的话题上，会优先审核。其他话题会收到提醒；当 `policy.wantedOnly` 为 `true` 时会被拒绝。
-- **由人审读** —— `madeBy` 里的人要读完每张卡或每个片段，并在模板里打勾。
+- **由人审读** —— `madeBy` 里的人要读完每张卡、每条批注或每个片段，并在模板里打勾。
 
 <a id="after-the-pull-request"></a>
 ## 提交 Pull Request 之后
 
 1. **机器人先检查。**每个 Pull Request 都会跑 atlas-check，并列出需要修改的地方。
-2. **再由人审读。**五个上学日内，审核人会逐张读卡、逐段看片。可能会在 Pull Request 里请你修改。
-3. **带着你的名字上线。**合并后的内容每周导入一次 aitutors.me。卡组会分配编号，你的 GitHub 用户名会出现在内容页上，也会出现在 README 的「制作者」名单里。
+2. **再由人审读。**五个上学日内，审核人会逐张读卡、逐条读批注、逐段看片。可能会在 Pull Request 里请你修改。
+3. **带着你的名字上线。**合并后的内容每周导入一次 aitutors.me，网站会再按自己的规则检查一遍。卡组会分配编号，批注本和思维导图会分配一个编号（key），你的 GitHub 用户名会出现在内容页上（"By @你的用户名"），也会出现在 README 的「制作者」名单里。
 
 发现已经上线的 Atlas 卡片有错？请用 [修改一张卡](https://github.com/heddy-academy/open-academy/issues/new?template=fix.yml) 表单告诉我们。
 

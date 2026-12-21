@@ -1,7 +1,7 @@
 {
   "name": "academy",
-  "version": "0.3.0",
-  "description": "Make a deck or clips for the Heddy Open Academy (the open aitutors.me Atlas), check it, and open the pull request.",
+  "version": "0.4.0",
+  "description": "Make a deck, clips, a Jotbook or a mind map for the Heddy Open Academy (the open aitutors.me Atlas), check it, and open the pull request.",
   "author": { "name": "AI Tutors", "email": "hello@aitutors.me", "url": "https://aitutors.me" },
   "homepage": "https://github.com/heddy-academy/open-academy",
   "repository": "https://github.com/heddy-academy/open-academy.git",

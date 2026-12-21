@@ -1,0 +1,331 @@
+{
+ "$comment": "Shared by aitutors.me (tests/atlas-items/github-parity.test.ts, against lib/atlas/item-standard.ts) and the Open Academy (tools/selftest.mjs, against tools/item-rules.mjs). Each case patches jotbook.valid.json or map.valid.json (set: JSON Pointer -> value; remove: pointers) and lists EXACTLY the item-standard problem codes it raises (codes [] = none) and whether the weekly import takes it (imports). GENERATED copy in the Academy: edit it in aitutors.me scripts/atlas/academy/fixtures/.",
+ "cases": [
+  {
+   "name": "the valid Jotbook with its Storyboard is clean",
+   "base": "jotbook",
+   "codes": [],
+   "imports": true,
+   "set": {},
+   "remove": []
+  },
+  {
+   "name": "the valid Mind map (Year 5, no topic) is clean",
+   "base": "map",
+   "codes": [],
+   "imports": true,
+   "set": {},
+   "remove": []
+  },
+  {
+   "name": "Year 13 with no topic is clean",
+   "base": "jotbook",
+   "set": {
+    "/year": 13
+   },
+   "remove": [
+    "/topic"
+   ],
+   "codes": [],
+   "imports": true
+  },
+  {
+   "name": "a topic on a Year 4 item",
+   "base": "jotbook",
+   "set": {
+    "/year": 4
+   },
+   "codes": [
+    "topic_year"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a topic that is not on the map for that year",
+   "base": "jotbook",
+   "set": {
+    "/topic": "zz99"
+   },
+   "codes": [
+    "topic_unknown"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "Year 2 is out of range",
+   "base": "jotbook",
+   "set": {
+    "/year": 2
+   },
+   "codes": [
+    "bad_year"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a web address in a jot",
+   "base": "jotbook",
+   "set": {
+    "/jots/0/body": "See https://example.org/plants for more."
+   },
+   "codes": [
+    "link"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a web address without its scheme",
+   "base": "jotbook",
+   "set": {
+    "/jots/1/body": "Read more at www.example.org today."
+   },
+   "codes": [
+    "link"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "an email address",
+   "base": "jotbook",
+   "set": {
+    "/jots/0/body": "Questions to someone@example.org please."
+   },
+   "codes": [
+    "email"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a phone number",
+   "base": "map",
+   "set": {
+    "/jots/0/body": "Ring 07700 900123 for help."
+   },
+   "codes": [
+    "phone"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a name after my pupil",
+   "base": "jotbook",
+   "set": {
+    "/jots/2/body": "My pupil Sam found this hard at first."
+   },
+   "codes": [
+    "name_after"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a postcode",
+   "base": "jotbook",
+   "set": {
+    "/jots/3/body": "We tested it at SW1A 1AA."
+   },
+   "codes": [
+    "postcode"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "an @handle",
+   "base": "jotbook",
+   "set": {
+    "/jots/4/body": "Thanks to @someone for the idea."
+   },
+   "codes": [
+    "handle"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a school's name",
+   "base": "jotbook",
+   "set": {
+    "/jots/5/body": "We did this at Hill Top Primary School last year."
+   },
+   "codes": [
+    "school"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a long quotation is a flag the desk reads",
+   "base": "jotbook",
+   "set": {
+    "/jots/0/body": "The book says \u201cword word word word word word word word word word word word word word word word word word word word word word word word word word\u201d which is long."
+   },
+   "codes": [
+    "long_quote"
+   ],
+   "imports": true,
+   "remove": []
+  },
+  {
+   "name": "markup",
+   "base": "jotbook",
+   "set": {
+    "/jots/0/body": "Plants <b>make</b> glucose."
+   },
+   "codes": [
+    "markup"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a story with a cycle and no root",
+   "base": "jotbook",
+   "set": {
+    "/stories/0/nodes/0/parent": "n2"
+   },
+   "codes": [
+    "cycle",
+    "roots"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a story with two roots",
+   "base": "jotbook",
+   "set": {
+    "/stories/0/nodes/1/parent": null
+   },
+   "codes": [
+    "roots"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a node naming a jot that is not there",
+   "base": "jotbook",
+   "set": {
+    "/stories/0/nodes/4/jot": "j99"
+   },
+   "codes": [
+    "node_jot"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "two jots with one ref",
+   "base": "jotbook",
+   "set": {
+    "/jots/1/ref": "j1"
+   },
+   "codes": [
+    "dup_ref",
+    "node_jot"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a Mind map's jot over 280 characters",
+   "base": "map",
+   "set": {
+    "/jots/0/body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "codes": [
+    "map_jot_long"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a title over 80 characters",
+   "base": "map",
+   "set": {
+    "/title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+   },
+   "codes": [
+    "too_long"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a plain Jotbook may not carry stories",
+   "base": "jotbook",
+   "set": {
+    "/kind": "jotbook"
+   },
+   "codes": [
+    "stories_on_jotbook"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a Mind map needs a story",
+   "base": "map",
+   "set": {
+    "/stories": []
+   },
+   "codes": [
+    "no_stories"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a broken cross-link",
+   "base": "jotbook",
+   "set": {
+    "/crossLinks/0/to": "s9/n1"
+   },
+   "codes": [
+    "cross_link"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "a page that is not a number",
+   "base": "jotbook",
+   "set": {
+    "/jots/2/from/page": "forty-two"
+   },
+   "codes": [
+    "from_shape"
+   ],
+   "imports": false,
+   "remove": []
+  },
+  {
+   "name": "no maker (the GitHub envelope)",
+   "base": "jotbook",
+   "remove": [
+    "/madeBy"
+   ],
+   "codes": [],
+   "imports": false,
+   "set": {}
+  },
+  {
+   "name": "a licence other than CC BY 4.0 (the GitHub envelope)",
+   "base": "map",
+   "set": {
+    "/licence": "MIT"
+   },
+   "codes": [],
+   "imports": false,
+   "remove": []
+  }
+ ]
+}

@@ -13,11 +13,11 @@
     "id": "ITEM-KIND",
     "severity": "block",
     "checkedBy": "bot",
-    "rule": "kind is \"deck\" or \"clip\", and the file sits in that kind's folder.",
+    "rule": "kind is \"deck\", \"clip\", \"jotbook\", \"jotbook_map\" or \"map\", and the file sits in that kind's folder.",
     "bad": "\"kind\": \"flashcards\"",
     "good": "\"kind\": \"deck\" in items/decks/biol/",
     "standard": "#item-format",
-    "fix": "Set kind to \"deck\" or \"clip\" and keep the file in items/decks/ or items/clips/ to match."
+    "fix": "Set kind to an open kind (academy.json lists them) and keep the file in that kind's folder under items/."
   },
   {
     "id": "ITEM-UNKNOWN-FIELD",
@@ -131,11 +131,11 @@
     "id": "PR-SCOPE",
     "severity": "block",
     "checkedBy": "bot",
-    "rule": "A pull request from a fork only adds or edits files in items/decks/ and items/clips/.",
+    "rule": "A pull request from a fork only adds or edits files in items/decks/, items/clips/, items/jotbooks/ and items/maps/.",
     "bad": "a pull request that also edits README.md",
     "good": "a pull request that adds items/decks/biol/<slug>.json only",
     "standard": "#pull-requests",
-    "fix": "Remove every change outside items/decks/ and items/clips/ from this pull request; open an issue for the rest."
+    "fix": "Remove every change outside items/ from this pull request; open an issue for the rest."
   },
   {
     "id": "PR-CHECKS",

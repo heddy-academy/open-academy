@@ -1,0 +1,40 @@
+{
+  "schema": "atlas-item/1",
+  "kind": "jotbook_map",
+  "title": "Photosynthesis: what limits the rate",
+  "subject": "BIOL",
+  "year": 8,
+  "topic": "b15",
+  "madeBy": ["your-handle"],
+  "assistedBy": ["claude-code"],
+  "licence": "CC-BY-4.0",
+  "jots": [
+    { "ref": "j1", "title": "What photosynthesis makes", "body": "Plants use light energy to turn carbon dioxide and water into glucose. Oxygen is given off as a by-product.", "kind": "simple", "colour": "green", "tags": ["photosynthesis"], "from": null },
+    { "ref": "j2", "title": "A limiting factor", "body": "The rate can only rise as fast as its scarcest input allows. Whatever is in shortest supply holds the rate back.", "kind": "simple", "colour": "navy", "tags": ["rate"], "from": null },
+    { "ref": "j3", "title": "Light intensity", "body": "More light gives a faster rate, until something else runs short. Then the graph levels off.", "kind": "example", "colour": "amber", "tags": ["light"], "from": { "source": "Class textbook, Biology Year 8", "page": 42 } },
+    { "ref": "j4", "title": "Carbon dioxide", "body": "Raising the carbon dioxide level speeds photosynthesis up, until light or temperature limits it instead.", "kind": "example", "colour": "blue", "tags": ["carbon dioxide"], "from": null },
+    { "ref": "j5", "title": "Temperature", "body": "Enzymes control the reactions. Warmer speeds them up, but too hot and the enzymes stop working, so the rate falls.", "kind": "watch_out", "colour": "red", "tags": ["temperature", "enzymes"], "from": null },
+    { "ref": "j6", "title": "Reading the graph", "body": "Where the line is rising, the factor on the x-axis is limiting. Where it is flat, something else is.", "kind": "ask", "colour": "violet", "tags": ["graphs"], "from": null }
+  ],
+  "stories": [
+    {
+      "ref": "s1",
+      "title": "Why the rate stops rising",
+      "nodes": [
+        { "ref": "n1", "jot": "j2", "parent": null },
+        { "ref": "n2", "jot": "j3", "parent": "n1" },
+        { "ref": "n3", "jot": "j4", "parent": "n1" },
+        { "ref": "n4", "jot": "j5", "parent": "n1" },
+        { "ref": "n5", "jot": "j6", "parent": "n2" }
+      ],
+      "links": [ { "from": "n2", "to": "n3", "label": "either can run short" } ]
+    },
+    {
+      "ref": "s2",
+      "title": "The reaction itself",
+      "nodes": [ { "ref": "n1", "jot": "j1", "parent": null } ],
+      "links": []
+    }
+  ],
+  "crossLinks": [ { "from": "s2/n1", "to": "s1/n1", "label": "its rate" } ]
+}

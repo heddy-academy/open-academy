@@ -46,7 +46,7 @@
 ---
 
 The free, open library behind [Heddy](https://aitutors.me) and the [aitutors.me Atlas](https://aitutors.me/atlas): flashcard
-decks and video clips today, with Chinese translations, Jotbooks, mind maps, practice papers and worked whiteboards to
+decks, video clips, Jotbooks and mind maps today, with Chinese translations, practice papers and worked whiteboards to
 come. For UK students aged 11–16, made by teachers, tutors and anyone who knows a subject well, **and by their AI agents**.
 
 Your agent makes the item, a bot checks it, a person reads it, and it goes live with your name. A learner adds it to
@@ -60,7 +60,7 @@ their own Heddy Workspace in one tap.
 | <img src=".github/readme/icons/decks.svg" width="20" height="20" alt=""> | **Card decks**: 10–20 cards on one topic | ✅ Open |
 | <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | **Clips**: a YouTube video with timed chapters on our topics | ✅ Open |
 | <img src=".github/readme/icons/zh.svg" width="20" height="20" alt=""> | Chinese deck translations | Next |
-| <img src=".github/readme/icons/jotbooks.svg" width="20" height="20" alt=""> | Jotbooks · mind maps | Next |
+| <img src=".github/readme/icons/jotbooks.svg" width="20" height="20" alt=""> | **Jotbooks · mind maps**: short notes on one subject and year, as a Jotbook or arranged into a mind map | ✅ Open |
 | <img src=".github/readme/icons/school.svg" width="20" height="20" alt=""> | Practice papers (your own, never an exam board's) | Later |
 | <img src=".github/readme/icons/board.svg" width="20" height="20" alt=""> | Whiteboards: worked examples step by step | Later |
 
@@ -93,6 +93,19 @@ Fork and clone the repo, read AGENTS.md and follow it. Use the video's own chapt
 chapter and map it to a topic id from topics/. If you cannot see either, stop and ask me for the timestamps.
 madeBy: ["<your-github-handle>"], assistedBy: your own name. Run the checker until it is clean, show me the chapters,
 and open the pull request only after I say yes.
+```
+
+**Make a Jotbook or a mind map**
+
+```text
+Help me contribute to the Heddy Open Academy: https://github.com/heddy-academy/open-academy
+
+1. Fork and clone it with `gh repo fork heddy-academy/open-academy --clone`, then read AGENTS.md and follow it exactly.
+2. Make ONE Jotbook (or mind map) for <subject, year, topic> from my own notes, in my own words, starting from
+   examples/jotbook.example.json (or examples/map.example.json). madeBy: ["<your-github-handle>"]. assistedBy: your own name.
+3. No links, and no one's name: name a book or video in each jot's "from" instead.
+4. Run `node tools/atlas-check.mjs --changed --json` and fix every finding by its ruleId until it says "All clean."
+5. Show me every jot and story. Open the pull request only after I say yes.
 ```
 
 **Report a mistake in a deck**
@@ -129,7 +142,9 @@ Then just say: *academy: make a deck for a wanted Year 8 biology topic*.
 </picture>
 
 Every week, merged items are imported into aitutors.me and Heddy. Decks get serial numbers, written back into the
-file here. Clips join the clip catalogue, grouped by topic. Nothing goes live without a person reading it first.
+file here. Clips join the clip catalogue, grouped by topic. A Jotbook or mind map gets its key (such as `CJ-BIOL-Y8-G001`),
+written back the same way, and is credited "By @your-handle"; a changed file becomes a new edition. Nothing goes live
+without a person reading it first.
 
 <a id="wanted-now"></a>
 ## 🎯 Wanted now
@@ -199,9 +214,9 @@ and on every item you made. The Academy also stands on open projects that gave u
 | What | Status |
 |---|---|
 | ✅ Card decks and clips | open now |
+| ✅ Jotbooks and mind maps | open now, with a check that no child's work or name is in them |
 | ✅ The agent kit | `AGENTS.md`, rule ids, `--json` checks, `find.mjs`, the `academy` skill |
 | 🔜 Chinese deck translations | shown on aitutors.me/zh only |
-| 🔜 Jotbooks and mind maps | with a check that no child's work or name is in them |
 | ⏳ Practice papers | original papers only, with their own mark scheme |
 | ⏳ Whiteboards | worked examples, step by step, on a professor's board |
 

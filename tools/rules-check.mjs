@@ -17,8 +17,8 @@ import { ROOT, readJson } from './lib.mjs';
 const problems = [];
 const bad = (m) => problems.push(m);
 
-const ID = /^(ITEM|DECK|CLIP|PR)-[A-Z0-9]+(-[A-Z0-9]+)*$/;
-const PREFIX = { 'common.rules.json': ['ITEM', 'PR'], 'deck.rules.json': ['DECK'], 'clip.rules.json': ['CLIP'] };
+const ID = /^(ITEM|DECK|CLIP|JOT|PR)-[A-Z0-9]+(-[A-Z0-9]+)*$/;
+const PREFIX = { 'common.rules.json': ['ITEM', 'PR'], 'deck.rules.json': ['DECK'], 'clip.rules.json': ['CLIP'], 'jotbook.rules.json': ['JOT'] };
 
 // 1. The rules files
 const rules = new Map();
@@ -66,7 +66,7 @@ const used = new Map(); // id → Set of 'block' | 'warn' | 'any'
 const toolsDir = join(ROOT, 'tools');
 for (const name of readdirSync(toolsDir).filter((n) => n.endsWith('.mjs') && n !== 'rules-check.mjs' && n !== 'selftest.mjs')) {
   const src = readFileSync(join(toolsDir, name), 'utf8');
-  for (const m of src.matchAll(/(?:\b(r\.error|r\.warn|ruleId:\s*|f\()\s*\(?\s*)?'((?:ITEM|DECK|CLIP|PR)-[A-Z0-9-]+)'/g)) {
+  for (const m of src.matchAll(/(?:\b(r\.error|r\.warn|ruleId:\s*|f\()\s*\(?\s*)?'((?:ITEM|DECK|CLIP|JOT|PR)-[A-Z0-9-]+)'/g)) {
     const how = m[1] === 'r.error' ? 'block' : m[1] === 'r.warn' ? 'warn' : 'any';
     const id = m[2];
     if (!used.has(id)) used.set(id, new Set());

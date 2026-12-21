@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // scope-check — a contributor's pull request may only add or change ONE Academy item:
-//   items/decks/<subject>/<slug>.json or items/clips/<subject>/<youtubeId>.json
+//   items/decks/<subject>/<slug>.json, items/clips/<subject>/<youtubeId>.json,
+//   items/jotbooks/<subject>/<slug>.json or items/maps/<subject>/<slug>.json
 // Anything else needs the owner. Changes to .github/ or tools/ (the checks themselves)
 // are always named as such. CI runs this on pull requests from forks, from a trusted copy
 // of the base branch:  node trusted/tools/scope-check.mjs --root pr --base <base sha>
@@ -24,7 +25,7 @@ export function scopeFindings(files) {
     f('PR-CHECKS', x.path, `changes the checks or the workflow: ${x.path}`, 'Revert this file; suggest changes to the checks in an issue.');
   }
   for (const x of files.filter((x) => !isGate(x.path) && !isContentPath(x.path))) {
-    f('PR-SCOPE', x.path, `outside the Atlas content folders: ${x.path}`, 'Remove this change from the pull request; it may only touch items/decks/ or items/clips/.');
+    f('PR-SCOPE', x.path, `outside the Atlas content folders: ${x.path}`, 'Remove this change from the pull request; it may only touch items/decks/, items/clips/, items/jotbooks/ or items/maps/.');
   }
   for (const x of files.filter((x) => isContentPath(x.path) && x.status === 'D')) {
     f('PR-DELETE', x.path, `deletes an Atlas item: ${x.path} (open an issue instead)`, 'Restore this file, and ask for the removal with the Fix a card form.');
@@ -65,12 +66,12 @@ function main() {
     process.exit(doc.ok ? 0 : 1);
   }
   if (doc.ok) {
-    console.log(`✓ scope · ${files.length} file${files.length === 1 ? '' : 's'}, one item in items/decks/ or items/clips/`);
+    console.log(`✓ scope · ${files.length} file${files.length === 1 ? '' : 's'}, one item in items/`);
     process.exit(0);
   }
   for (const x of findings) console.log(`✗ ${x.message} [${x.ruleId}]`);
   console.log('');
-  console.log('A contributor pull request adds or edits ONE item, in items/decks/<subject>/ or items/clips/<subject>/.');
+  console.log('A contributor pull request adds or edits ONE item, in items/decks/, items/clips/, items/jotbooks/ or items/maps/ (then <subject>/).');
   console.log('Move other changes to their own pull request, or open an issue: https://github.com/heddy-academy/open-academy/issues/new/choose');
   process.exit(1);
 }

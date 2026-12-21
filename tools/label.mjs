@@ -8,6 +8,8 @@
 // build: atlas-check is the gate, this only sorts the review queue.
 //
 // Labels: atlas · deck and/or clip · new and/or edit · ready-for-review or needs-fixes
+// (a Jotbook or Mind map gets no kind label yet: those labels do not exist in the repo, and adding
+// one that does not exist fails the whole `gh pr edit`.)
 import { appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkFile } from './atlas-check.mjs';

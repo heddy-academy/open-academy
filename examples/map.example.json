@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/v1/item.schema.json",
+  "schema": "atlas-item/1",
+  "kind": "map",
+  "title": "Fractions, decimals and percentages",
+  "subject": "MATH",
+  "year": 5,
+  "topic": null,
+  "madeBy": [
+    "your-handle"
+  ],
+  "licence": "CC-BY-4.0",
+  "jots": [
+    {
+      "ref": "j1",
+      "title": "One amount, three ways",
+      "body": "A half, 0.5 and 50% are the same amount written three ways.",
+      "kind": "simple"
+    },
+    {
+      "ref": "j2",
+      "title": "Fraction to decimal",
+      "body": "Divide the top number by the bottom number.",
+      "kind": "simple"
+    },
+    {
+      "ref": "j3",
+      "title": "Decimal to percentage",
+      "body": "Multiply by 100: 0.25 becomes 25%.",
+      "kind": "example"
+    }
+  ],
+  "stories": [
+    {
+      "ref": "s1",
+      "title": "Changing form",
+      "nodes": [
+        {
+          "ref": "n1",
+          "jot": "j1",
+          "parent": null
+        },
+        {
+          "ref": "n2",
+          "jot": "j2",
+          "parent": "n1"
+        },
+        {
+          "ref": "n3",
+          "jot": "j3",
+          "parent": "n2"
+        }
+      ],
+      "links": []
+    }
+  ]
+}

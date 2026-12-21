@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/heddy-academy/open-academy/blob/main/schema/v1/item.schema.json",
+  "title": "Atlas Jotbook or Mind map (atlas-item/1)",
+  "description": "One Jotbook (kind jotbook or jotbook_map) or one Mind map (kind map) for the aitutors.me Atlas. The shape only; tools/atlas-check.mjs also checks the rules in STANDARD.md (one root per story, no loops, no links, no personal details, the limits) with tools/item-rules.mjs, the same validator aitutors.me runs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "title",
+    "subject",
+    "year",
+    "madeBy",
+    "licence",
+    "jots"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "atlas-item/1"
+    },
+    "kind": {
+      "enum": [
+        "jotbook",
+        "jotbook_map",
+        "map"
+      ],
+      "description": "jotbook: jots only, in items/jotbooks/. jotbook_map: jots and a Storyboard, in items/jotbooks/. map: a Mind map, in items/maps/."
+    },
+    "key": {
+      "description": "Written by the weekly import after the item is merged. Never write it by hand.",
+      "type": "string",
+      "pattern": "^C[JM]-[A-Z]{4}-Y(?:[3-9]|1[0-3])-G[0-9]{3}(?:-E[0-9]{1,2})?$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "subject": {
+      "enum": [
+        "MATH",
+        "ENLA",
+        "BIOL",
+        "CHEM",
+        "PHYS",
+        "HIST",
+        "GEOG"
+      ],
+      "description": "The folder under items/jotbooks/ or items/maps/ is this code in lower case."
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 13
+    },
+    "topic": {
+      "description": "Years 7 to 11 only: a topic id from topics/*.json of the same subject and year. Otherwise null.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9_.-]{1,40}$"
+    },
+    "madeBy": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+      },
+      "description": "GitHub handles of the people who made it, without @. Never an agent."
+    },
+    "assistedBy": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$"
+      },
+      "description": "The AI agents that helped, if any."
+    },
+    "licence": {
+      "const": "CC-BY-4.0"
+    },
+    "jots": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 300,
+      "items": {
+        "$ref": "#/$defs/jot"
+      }
+    },
+    "stories": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/story"
+      },
+      "description": "None for kind jotbook; at least one for jotbook_map and map."
+    },
+    "crossLinks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/crossLink"
+      }
+    }
+  },
+  "$defs": {
+    "jot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,24}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 1200,
+          "description": "Plain text, no links or markup. At most 280 characters in a Mind map."
+        },
+        "kind": {
+          "enum": [
+            "simple",
+            "example",
+            "watch_out",
+            "ask",
+            "mine"
+          ]
+        },
+        "colour": {
+          "enum": [
+            "navy",
+            "green",
+            "blue",
+            "violet",
+            "amber",
+            "red",
+            null
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "maxLength": 24
+          }
+        },
+        "from": {
+          "description": "Where the jot came from, in words: a book with a page, or a video with a time. No links.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "page": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 5000
+                },
+                "at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "title",
+        "nodes"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,24}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "jot",
+              "parent"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,24}$"
+              },
+              "jot": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,24}$"
+              },
+              "parent": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,24}$"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,24}$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,24}$"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 60
+              }
+            }
+          }
+        }
+      }
+    },
+    "crossLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,24}/[A-Za-z0-9_-]{1,24}$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,24}/[A-Za-z0-9_-]{1,24}$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 60
+        }
+      }
+    }
+  }
+}

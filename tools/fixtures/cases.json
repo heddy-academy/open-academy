@@ -46,6 +46,11 @@
     { "name": "a deck and a clip", "files": [{ "path": "items/decks/biol/a-deck.json", "status": "M" }, { "path": "items/clips/chem/hkBrw2fG75U.json", "status": "A" }], "expect": ["PR-ONE-ITEM"] },
     { "name": "a deck and the README", "files": [{ "path": "items/decks/biol/a-deck.json", "status": "A" }, { "path": "README.md", "status": "M" }], "expect": ["PR-SCOPE"] },
     { "name": "a change to the checks", "files": [{ "path": "tools/atlas-check.mjs", "status": "M" }], "expect": ["PR-CHECKS"] },
-    { "name": "a deleted deck", "files": [{ "path": "items/decks/biol/a-deck.json", "status": "D" }], "expect": ["PR-DELETE"] }
+    { "name": "a deleted deck", "files": [{ "path": "items/decks/biol/a-deck.json", "status": "D" }], "expect": ["PR-DELETE"] },
+    { "name": "one Jotbook", "files": [{ "path": "items/jotbooks/biol/a-jotbook.json", "status": "A" }], "expect": [] },
+    { "name": "one Mind map", "files": [{ "path": "items/maps/math/a-map.json", "status": "M" }], "expect": [] },
+    { "name": "a Jotbook and a Mind map", "files": [{ "path": "items/jotbooks/biol/a-jotbook.json", "status": "A" }, { "path": "items/maps/biol/a-map.json", "status": "A" }], "expect": ["PR-ONE-ITEM"] },
+    { "name": "a Jotbook as a folder", "files": [{ "path": "items/jotbooks/biol/a-jotbook/jots.json", "status": "A" }], "expect": ["PR-SCOPE"] },
+    { "name": "a deleted Mind map", "files": [{ "path": "items/maps/math/a-map.json", "status": "D" }], "expect": ["PR-DELETE"] }
   ]
 }
