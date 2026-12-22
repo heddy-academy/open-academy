@@ -48,7 +48,8 @@ until the check is clean: the bot runs exactly the same check, from the main bra
 
 ## Hard rules
 
-- **One item per pull request** (`PR-ONE-ITEM`). Only add or edit files under `items/decks/` or `items/clips/`
+- **One item per pull request** (`PR-ONE-ITEM`). Only add or edit files under `items/decks/`, `items/clips/`,
+  `items/jotbooks/` or `items/maps/`
   (`PR-SCOPE`); never delete one (`PR-DELETE`); never touch `tools/` or `.github/` (`PR-CHECKS`).
 - **At most three open pull requests per person** (`PR-TOO-MANY-OPEN`; `policy.maxOpenPrsPerAuthor`). Wait for
   one to close before opening another.
@@ -60,6 +61,9 @@ until the check is clean: the bot runs exactly the same check, from the main bra
   `["codex"]` (one to three names). It does not lower the bar, and the PR template's "Made with" line says the same.
 - **Sources are required when you helped** (`ITEM-SOURCES-AI`). Check every fact against a page on a site in
   `sourcesAllowed` (BBC Bitesize, Oak National Academy) and list at least one such https page in `sources`.
+  A Jotbook or mind map holds no links at all (`JOT-NO-LINK`): name a book or video in each jot's `from` instead.
+- **A Jotbook or mind map is the person's own work** (`JOT-NAMES`). Their own notes in their own words, never a
+  child's, and never anyone's name. Never write `key` (`JOT-KEY`): the weekly import adds it.
 - **The person reads every card before the pull request** (`PR-PERSON-READ`). Show them the item and wait for their
   yes. They tick the template's boxes, not you.
 - **Original work only** (`ITEM-OWN-WORDS`). Write in your own words. Never copy an exam board's, a publisher's or a

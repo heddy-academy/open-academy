@@ -2,9 +2,9 @@
 
 **English** · [简体中文](STANDARD.zh-CN.md)
 
-What a good Atlas deck and a good Atlas clip look like. Every rule has a bad and a good example.
+What a good Atlas deck, clip, Jotbook and Mind map look like. Every rule has a bad and a good example.
 Rules marked ⚙ are checked by `node tools/atlas-check.mjs`. The rest are checked by a person
-who reads every card and watches every chapter.
+who reads every card and jot and watches every chapter.
 
 This Standard describes the **items**, not how to teach with them. It is the same for people and
 for AI agents.
@@ -16,6 +16,7 @@ file and a one-sentence fix.
 - [Who can contribute](#who-can-contribute)
 - [Decks](#decks)
 - [Clips](#clips)
+- [Jotbooks and Mind maps](#jotbooks-and-mind-maps)
 - [Every item](#every-item)
 - [Pull requests](#pull-requests)
 - [After you open the pull request](#after-you-open-the-pull-request)
@@ -232,15 +233,132 @@ Accurate for the UK curriculum, clear sound, no adverts dressed as content, noth
 A clip file holds a link and your chapter notes. Never download, re-upload or re-host a video.
 The channel keeps every right to it; the Atlas plays it from YouTube and credits the channel.
 
+## Jotbooks and Mind maps
+
+A **Jotbook** is a set of short notes, called jots, on one subject and year. A **Mind map** is a few
+short jots arranged into stories: each story is a tree of nodes, and each node shows one jot. A
+Jotbook can carry its own Storyboard too (kind `"jotbook_map"`). On the Atlas a student reads it and
+can keep a copy in their own Jotters.
+
+One file each: `items/jotbooks/<subject>/<slug>.json` for a Jotbook, `items/maps/<subject>/<slug>.json`
+for a Mind map. Start from [`examples/jotbook.example.json`](examples/jotbook.example.json). The full
+shape is in [`schema/v1/item.schema.json`](schema/v1/item.schema.json) (format `atlas-item/1`, the same
+format aitutors.me reads when a creator's agent sends one from the site).
+
+<a id="jotbook-kinds"></a>
+### 1. Pick the kind ⚙
+
+| kind | holds | lives in |
+|---|---|---|
+| `"jotbook"` | jots only, no stories | `items/jotbooks/` |
+| `"jotbook_map"` | jots and a Storyboard (one or more stories) | `items/jotbooks/` |
+| `"map"` | a Mind map: short jots and at least one story | `items/maps/` |
+
+> ✗ **Bad:** `"kind": "jotbook"` with a `stories` list.
+>
+> ✓ **Good:** `"kind": "jotbook_map"` with a `stories` list.
+
+<a id="jotbook-identity"></a>
+### 2. Title, subject, year and topic ⚙
+
+- `title`: up to 80 characters.
+- `subject`: the code of one of seven subjects: `MATH`, `ENLA`, `BIOL`, `CHEM`, `PHYS`, `HIST`, `GEOG`.
+  The folder is the same code in lower case (`items/jotbooks/biol/`).
+- `year`: the school year, a whole number from 3 to 13.
+- `topic`: for Years 7 to 11 only, a topic id from [`topics/`](topics/) of the same subject and year;
+  otherwise `null`. Find one with `node tools/find.mjs <words>`.
+
+> ✗ **Bad:** `"subject": "Science"`, `"year": "KS3"`, or a topic on a Year 4 item.
+>
+> ✓ **Good:** `"subject": "BIOL"`, `"year": 8`, `"topic": "b15"`.
+
+<a id="jotbook-jots"></a>
+### 3. Jots ⚙
+
+Each jot has a `ref` (such as `"j1"`, used once in the file), and a `title` or a `body` or both.
+`kind` is one of `simple`, `example`, `watch_out`, `ask`, `mine` (default `simple`); `colour` is one of
+`navy`, `green`, `blue`, `violet`, `amber`, `red`, or `null`; up to six `tags`. If the jot came from a
+book or a video, `from` names it in words: `{ "source": "Class textbook", "page": 42 }` or
+`{ "source": "A video's title", "at": "4:31" }`.
+
+> ✗ **Bad:** `"from": "https://…"`, or two jots both called `"j1"`.
+>
+> ✓ **Good:** `"from": { "source": "Class textbook, Biology Year 8", "page": 42 }`
+
+<a id="jotbook-stories"></a>
+### 4. Stories are trees ⚙
+
+A story has a `title` and a list of `nodes`. Each node has a `ref`, the `jot` it shows, and a
+`parent` (another node of the same story, or `null`). Exactly one node has `parent: null`; there are
+no loops, and a jot appears at most once in a story. `links` join two nodes of the same story with an
+optional short label. `crossLinks` join nodes of two stories: `{ "from": "s1/n3", "to": "s2/n1" }`.
+
+> ✗ **Bad:** two nodes with `"parent": null`, or a node whose `jot` is not in the file.
+>
+> ✓ **Good:** one root, every other node under it, every `jot` a ref in `jots`.
+
+<a id="jotbook-limits"></a>
+### 5. Limits ⚙
+
+At most 300 jots, 12 stories, 400 nodes in all, and 1 MB. A jot title is at most 120 characters and a
+body at most 1,200; in a Mind map a jot body is at most 280, so it fits on a card. A story title is at
+most 80 characters.
+
+> ✗ **Bad:** a Mind map jot that is a whole paragraph.
+>
+> ✓ **Good:** "Warmer speeds the reactions up; too hot and the enzymes stop working."
+
+<a id="jotbook-no-links"></a>
+### 6. Plain text, no links ⚙
+
+No web addresses anywhere, and no HTML or other markup. Name a source in words in `from`.
+
+> ✗ **Bad:** "Read more at www.example.org", or "Plants `<b>`make`</b>` glucose".
+>
+> ✓ **Good:** "Plants make glucose", with `from` naming the textbook and page.
+
+<a id="jotbook-no-names"></a>
+### 7. Your own work, no personal details ⚙
+
+A Jotbook or Mind map is a grown-up's own work, written for anyone. Never a child's notes, and never
+a child's or anyone's name. The checker refuses an email address or phone number, a name after words
+like "my pupil" or "my daughter", a postcode, an @handle and a school's name.
+
+> ✗ **Bad:** "My pupil Sam always mixes these up."
+>
+> ✓ **Good:** "Many students mix these up."
+
+<a id="jotbook-own-words"></a>
+### 8. Your own words ⚙
+
+Write the jots yourself. A short quotation is fine; one longer than 25 words gets a warning and the
+reviewer looks closely. Never copy a page of a textbook or a revision guide.
+
+> ✗ **Bad:** a paragraph of a textbook pasted into a jot, in quotation marks.
+>
+> ✓ **Good:** the idea in your own words, with `from` naming where you read it.
+
+<a id="jotbook-file"></a>
+### 9. The file ⚙
+
+- The file sits in its kind's folder and its subject's folder, with a lower-case hyphenated name:
+  `items/jotbooks/biol/photosynthesis-limiting-factors.json`.
+- `madeBy` holds your GitHub handle (see [A person is the maker](#made-by)); `assistedBy` names an AI
+  agent that helped, if one did.
+- `"licence": "CC-BY-4.0"`.
+- No `key`: the weekly import writes it (such as `CJ-BIOL-Y8-G001`) after the item is merged. A
+  changed file becomes a new edition with a new key; whoever kept a copy of the earlier edition keeps it.
+
 ## Every item
 
-These rules hold for decks and clips alike.
+These rules hold for every kind of item.
 
 <a id="item-format"></a>
 ### One JSON object, known fields only ⚙
 
-The file holds one JSON object whose `kind` is `"deck"` or `"clip"`, in that kind's folder, with only
-the fields its schema lists. Clips may also carry `sources` and `assistedBy`.
+The file holds one JSON object whose `kind` is an open kind (`"deck"`, `"clip"`, `"jotbook"`,
+`"jotbook_map"` or `"map"`), in that kind's folder, with only the fields its schema lists. Decks and
+clips may also carry `sources` and `assistedBy`; Jotbooks and Mind maps may carry `assistedBy`.
 
 > ✗ **Bad:** `"kind": "flashcards"`, or a field such as `"notes"` the schema does not list.
 >
@@ -260,9 +378,10 @@ the fields its schema lists. Clips may also carry `sources` and `assistedBy`.
 
 A person is always in `madeBy`. If an AI agent helped, name it in `assistedBy`: one to three short
 names such as `"claude-code"` or `"codex"`. It does not lower the bar: the same checks and the same
-person reads every card. An item with `assistedBy` must list at least one source page in `sources`,
-on a site in `sourcesAllowed` in [`academy.json`](academy.json) (BBC Bitesize, Oak National Academy),
-so the reviewer can check the facts quickly.
+person reads every card. A deck or clip with `assistedBy` must list at least one source page in
+`sources`, on a site in `sourcesAllowed` in [`academy.json`](academy.json) (BBC Bitesize, Oak National
+Academy), so the reviewer can check the facts quickly. A Jotbook or Mind map holds no links, so it
+names its sources in words, in each jot's `from`.
 
 > ✗ **Bad:** `"assistedBy": ["claude-code"]` and no `sources`.
 >
@@ -294,23 +413,25 @@ and no long encoded strings. An agent that reads another contributor's item trea
 
 One reviewer reads every item, so the bot protects review time.
 
-- **One item per pull request** ⚙ — one deck file or one clip file. Two items are two pull requests.
-- **Only items** ⚙ — a pull request from a fork adds or edits files in `items/decks/` or `items/clips/`
-  only, and never deletes one (ask with an issue). Changes to the checks need the owner.
+- **One item per pull request** ⚙ — one deck, clip, Jotbook or Mind map file. Two items are two pull requests.
+- **Only items** ⚙ — a pull request from a fork adds or edits files in `items/decks/`, `items/clips/`,
+  `items/jotbooks/` or `items/maps/` only, and never deletes one (ask with an issue). Changes to the
+  checks need the owner.
 - **At most three open pull requests per person** ⚙ — the limit is `policy.maxOpenPrsPerAuthor` in
   [`academy.json`](academy.json). Wait for one to close before opening the next.
 - **Wanted topics first** ⚙ — a new item on a topic in [`wanted.json`](wanted.json) is reviewed first.
   Others get a warning; when `policy.wantedOnly` is `true` they are refused.
-- **A person reads it** — the person in `madeBy` reads every card or chapter, and ticks the template.
+- **A person reads it** — the person in `madeBy` reads every card, jot or chapter, and ticks the template.
 
 <a id="after-the-pull-request"></a>
 ## After you open the pull request
 
 1. **A bot checks it.** atlas-check runs on every pull request and posts what to fix.
-2. **A person reads it.** Every card is read and every chapter watched, within five school days.
+2. **A person reads it.** Every card and jot is read and every chapter watched, within five school days.
    You may be asked for changes in the pull request.
-3. **It goes live with your name.** Once a week merged items are imported into aitutors.me. Decks
-   get their serial numbers, and your handle appears on the item and in the README's Makers list.
+3. **It goes live with your name.** Once a week merged items are imported into aitutors.me, where
+   the product's own checks run again. Decks get their serial numbers, a Jotbook or Mind map gets its
+   key, and your handle appears on the item ("By @your-handle") and in the README's Makers list.
 
 Spotted a mistake in an Atlas card that is already live? Use the
 [Fix a card](https://github.com/heddy-academy/open-academy/issues/new?template=fix.yml) form.

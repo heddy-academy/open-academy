@@ -45,8 +45,8 @@
 
 ---
 
-[Heddy](https://aitutors.me/zh) 和 [aitutors.me Atlas](https://aitutors.me/zh/atlas) 背后的免费开放资源库：现在开放闪卡卡组和视频短片，
-中文翻译、Jotbook、思维导图、练习卷和白板讲解随后开放。面向 11–16 岁的英国学生，由老师、家教和懂行的人制作，**也包括他们的 AI 助手**。
+[Heddy](https://aitutors.me/zh) 和 [aitutors.me Atlas](https://aitutors.me/zh/atlas) 背后的免费开放资源库：现在开放闪卡卡组、视频短片、Jotbook 和思维导图，
+中文翻译、练习卷和白板讲解随后开放。面向 11–16 岁的英国学生，由老师、家教和懂行的人制作，**也包括他们的 AI 助手**。
 
 你的 AI 助手生成内容，机器人检查，真人审阅，上线时署上你的名字。学生一键就能把它加进自己的 Heddy 学习空间。
 
@@ -58,7 +58,7 @@
 | <img src=".github/readme/icons/decks.svg" width="20" height="20" alt=""> | **闪卡卡组**：一个话题 10–20 张卡 | ✅ 开放 |
 | <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | **短片**：给 YouTube 视频按我们的话题分好章节 | ✅ 开放 |
 | <img src=".github/readme/icons/zh.svg" width="20" height="20" alt=""> | 卡组中文翻译 | 下一批 |
-| <img src=".github/readme/icons/jotbooks.svg" width="20" height="20" alt=""> | Jotbook · 思维导图 | 下一批 |
+| <img src=".github/readme/icons/jotbooks.svg" width="20" height="20" alt=""> | **Jotbook · 思维导图**：一个科目、一个年级的简短笔记，做成 Jotbook，或排成思维导图 | ✅ 开放 |
 | <img src=".github/readme/icons/school.svg" width="20" height="20" alt=""> | 练习卷（必须是你自己出的，不收考试局真题） | 稍后 |
 | <img src=".github/readme/icons/board.svg" width="20" height="20" alt=""> | 白板讲解：一步一步的例题 | 稍后 |
 
@@ -89,6 +89,19 @@
 fork 并克隆仓库，阅读 AGENTS.md 并照做。用视频自带的章节列表或字幕来定每个章节的时间，并对应到 topics/ 里的话题 id。
 如果两样都看不到，就停下来问我要时间点。madeBy: ["<your-github-handle>"]，assistedBy 填你自己的名字。
 检查到全部通过，给我看章节，我同意之后再提交 Pull Request。
+```
+
+**做一本 Jotbook 或一张思维导图**
+
+```text
+帮我参与 Heddy 开放学院：https://github.com/heddy-academy/open-academy
+
+1. 用 `gh repo fork heddy-academy/open-academy --clone` fork 并克隆仓库，阅读 AGENTS.md 并严格照做。
+2. 用我自己的笔记、我自己的话，为 <科目、年级、话题> 做一本 Jotbook（或一张思维导图），从
+   examples/jotbook.example.json（或 examples/map.example.json）开始。madeBy: ["<your-github-handle>"]，assistedBy 填你自己的名字。
+3. 不放链接，不出现任何人的名字：书或视频的名称写在每条批注的 "from" 里。
+4. 运行 `node tools/atlas-check.mjs --changed --json`，按 ruleId 逐条修改，直到显示 "All clean."。
+5. 把每条批注和每个故事给我看。我同意之后再提交 Pull Request。
 ```
 
 **报告卡组里的错误**
@@ -123,7 +136,7 @@ codex plugin marketplace add https://github.com/heddy-academy/open-academy && co
   <img src=".github/readme/academy/flow-light.svg" alt="你的 AI 助手生成内容，机器人检查，真人逐张审阅，然后带着你的名字在 Heddy 和 Atlas 上线" width="100%">
 </picture>
 
-每周，合并的内容会导入 aitutors.me 和 Heddy，并署上你的 GitHub 名字。没有真人读过的内容不会上线。
+每周，合并的内容会导入 aitutors.me 和 Heddy，并署上你的 GitHub 名字。Jotbook 和思维导图会分配一个编号（例如 `CJ-BIOL-Y8-G001`），写回文件里；文件改动后会成为新的一版。没有真人读过的内容不会上线。
 
 <a id="wanted-now"></a>
 ## 🎯 正在征集
@@ -179,9 +192,9 @@ node tools/atlas-check.mjs --changed    # 检查你改过的文件（给 AI 助�
 | 内容 | 状态 |
 |---|---|
 | ✅ 闪卡卡组和短片 | 现已开放 |
+| ✅ Jotbook 和思维导图 | 现已开放，会检查其中没有孩子的作业或名字 |
 | ✅ AI 助手工具包 | `AGENTS.md`、规则 id、`--json` 检查、`find.mjs`、`academy` 技能 |
 | 🔜 卡组中文翻译 | 只在 aitutors.me/zh 显示 |
-| 🔜 Jotbook 和思维导图 | 会检查其中没有孩子的作业或名字 |
 | ⏳ 练习卷 | 只收原创试卷，附自己的评分标准 |
 | ⏳ 白板讲解 | 在教授白板上一步一步讲的例题 |
 

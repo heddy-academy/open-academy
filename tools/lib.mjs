@@ -124,16 +124,16 @@ export function jsonFiles(dir) {
   return out.sort();
 }
 
-/** Atlas content files: decks and clips only. */
-export const isContentPath = (p) => /^items\/(decks|clips)\/[^/]+\/[^/]+\.json$/.test(p);
+/** Academy content files: decks, clips, Jotbooks and Mind maps, one JSON file each. */
+export const isContentPath = (p) => /^items\/(decks|clips|jotbooks|maps)\/[^/]+\/[^/]+\.json$/.test(p);
 
 /**
- * The item a content path belongs to. Decks and clips are one file each; folder kinds that open
- * later (a Jotbook is a folder) count the whole folder as one item. null for anything else.
+ * The item a content path belongs to. Decks, clips, Jotbooks and Mind maps are one file each; folder
+ * kinds that open later (a paper is a folder) count the whole folder as one item. null for anything else.
  */
 export function itemKeyOf(p) {
   if (isContentPath(p)) return p;
-  const folder = /^items\/(jotbooks|papers)\/[^/]+\/[^/]+\//.exec(p);
+  const folder = /^items\/(papers)\/[^/]+\/[^/]+\//.exec(p);
   return folder ? folder[0].replace(/\/$/, '') : null;
 }
 

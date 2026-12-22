@@ -1,6 +1,6 @@
 # Heddy Open Academy
 
-> An open, CC BY 4.0 library of learning content (flashcard decks and video clips, with Jotbooks, mind maps, practice papers and worked whiteboards to follow) for UK students aged 11-16, made by teachers, tutors and their AI agents. Items are JSON files checked by a zero-dependency Node tool and reviewed by a person before they reach aitutors.me and Heddy.
+> An open, CC BY 4.0 library of learning content (flashcard decks, video clips, Jotbooks and mind maps, with practice papers and worked whiteboards to follow) for UK students aged 11-16, made by teachers, tutors and their AI agents. Items are JSON files checked by a zero-dependency Node tool and reviewed by a person before they reach aitutors.me and Heddy.
 
 ## For agents
 
@@ -14,8 +14,10 @@
 - [rules/v1/common.rules.json](https://github.com/heddy-academy/open-academy/blob/main/rules/v1/common.rules.json): rules for every item and pull request, by id, with bad and good examples
 - [rules/v1/deck.rules.json](https://github.com/heddy-academy/open-academy/blob/main/rules/v1/deck.rules.json): deck rules, by id
 - [rules/v1/clip.rules.json](https://github.com/heddy-academy/open-academy/blob/main/rules/v1/clip.rules.json): clip rules, by id
+- [rules/v1/jotbook.rules.json](https://github.com/heddy-academy/open-academy/blob/main/rules/v1/jotbook.rules.json): Jotbook and mind map rules, by id
 - [schema/v1/deck.schema.json](https://github.com/heddy-academy/open-academy/blob/main/schema/v1/deck.schema.json)
 - [schema/v1/clip.schema.json](https://github.com/heddy-academy/open-academy/blob/main/schema/v1/clip.schema.json)
+- [schema/v1/item.schema.json](https://github.com/heddy-academy/open-academy/blob/main/schema/v1/item.schema.json): Jotbooks and mind maps (atlas-item/1)
 - [examples/](https://github.com/heddy-academy/open-academy/tree/main/examples)
 
 ## Data

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "JOT-TITLE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A Jotbook or Mind map has a title of up to 80 characters.",
+    "bad": "\"title\": \"\"",
+    "good": "\"title\": \"Photosynthesis: what limits the rate\"",
+    "standard": "#jotbook-identity",
+    "fix": "Give the item a short title, at most 80 characters."
+  },
+  {
+    "id": "JOT-SUBJECT",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "subject is one of MATH, ENLA, BIOL, CHEM, PHYS, HIST, GEOG, written as the code.",
+    "bad": "\"subject\": \"Science\"",
+    "good": "\"subject\": \"BIOL\"",
+    "standard": "#jotbook-identity",
+    "fix": "Set subject to the four-letter code of one of the seven subjects."
+  },
+  {
+    "id": "JOT-YEAR",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "year is a whole number from 3 to 13.",
+    "bad": "\"year\": \"KS3\"",
+    "good": "\"year\": 8",
+    "standard": "#jotbook-identity",
+    "fix": "Set year to the school year the item is for, a whole number from 3 to 13."
+  },
+  {
+    "id": "JOT-TOPIC",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "topic is an id from topics/ of the same subject and year, and only for Years 7 to 11; otherwise null.",
+    "bad": "\"topic\": \"b15\" on a Year 4 item",
+    "good": "\"topic\": \"b15\" on a Year 8 Biology item, or \"topic\": null",
+    "standard": "#jotbook-identity",
+    "fix": "Use a topic id of this subject and year from topics/ (search with `node tools/find.mjs <words>`), or set topic to null."
+  },
+  {
+    "id": "JOT-SHAPE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "kind is \"jotbook\" (jots only), \"jotbook_map\" (jots and a Storyboard) or \"map\" (a Mind map: at least one story).",
+    "bad": "\"kind\": \"jotbook\" with stories",
+    "good": "\"kind\": \"jotbook_map\" with stories",
+    "standard": "#jotbook-kinds",
+    "fix": "Pick the kind that matches the file: stories need \"jotbook_map\" or \"map\"; a Mind map needs at least one story."
+  },
+  {
+    "id": "JOT-LIMITS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "At most 300 jots, 12 stories, 400 nodes and 1 MB; a jot title at most 120 characters, a body at most 1,200 (280 in a Mind map).",
+    "bad": "a Mind map jot of 600 characters",
+    "good": "a Mind map jot of one or two short sentences",
+    "standard": "#jotbook-limits",
+    "fix": "Shorten the text or split the item; the limits are in STANDARD.md."
+  },
+  {
+    "id": "JOT-REFS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Every jot, story and node has a ref of 1 to 24 letters, digits, hyphens or underscores, used once.",
+    "bad": "two jots with \"ref\": \"j1\"",
+    "good": "\"j1\", \"j2\", \"j3\"",
+    "standard": "#jotbook-jots",
+    "fix": "Give each jot, story and node its own short ref."
+  },
+  {
+    "id": "JOT-JOT",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A jot has a title or a body; kind is simple, example, watch_out, ask or mine; colour is navy, green, blue, violet, amber, red or null.",
+    "bad": "\"kind\": \"note\", \"colour\": \"pink\"",
+    "good": "\"kind\": \"example\", \"colour\": \"amber\"",
+    "standard": "#jotbook-jots",
+    "fix": "Use one of the listed jot kinds and colours, and give every jot a title or a body."
+  },
+  {
+    "id": "JOT-FROM",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "\"from\" names a source in words, with a page number or a time: { \"source\", \"page\" } or { \"source\", \"at\" }.",
+    "bad": "\"from\": \"https://example.org/page\"",
+    "good": "\"from\": { \"source\": \"Class textbook, Biology Year 8\", \"page\": 42 }",
+    "standard": "#jotbook-jots",
+    "fix": "Write the source as words with a page number or an mm:ss time, or set \"from\" to null."
+  },
+  {
+    "id": "JOT-STORY",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Each story has a title, one root, nodes that point at jots in the file, no loops and no jot twice; links and cross-links name nodes that exist.",
+    "bad": "two nodes with \"parent\": null",
+    "good": "one node with \"parent\": null, every other node under it",
+    "standard": "#jotbook-stories",
+    "fix": "Fix the story so it is one tree: one root, each node under one parent, each jot once."
+  },
+  {
+    "id": "JOT-NO-LINK",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "No web addresses anywhere in the item.",
+    "bad": "\"body\": \"See www.example.org\"",
+    "good": "\"body\": \"See the class textbook, page 42\"",
+    "standard": "#jotbook-no-links",
+    "fix": "Remove the web address; name the source in \"from\" instead."
+  },
+  {
+    "id": "JOT-NO-MARKUP",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Plain text only: no HTML or other markup.",
+    "bad": "\"body\": \"Plants <b>make</b> glucose\"",
+    "good": "\"body\": \"Plants make glucose\"",
+    "standard": "#jotbook-no-links",
+    "fix": "Remove the markup and write plain text."
+  },
+  {
+    "id": "JOT-NAMES",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "No personal details: no name after words like \"my pupil\" or \"my daughter\", no postcode, no @handle, no school name.",
+    "bad": "\"body\": \"My pupil Sam found this hard\"",
+    "good": "\"body\": \"Many students find this hard\"",
+    "standard": "#jotbook-no-names",
+    "fix": "Remove the personal detail; write about \"a student\" or \"many students\" instead."
+  },
+  {
+    "id": "JOT-QUOTE",
+    "severity": "warn",
+    "checkedBy": "bot",
+    "rule": "A quotation is at most 25 words. Longer is flagged for the reviewer.",
+    "bad": "a whole paragraph copied from a textbook in quotation marks",
+    "good": "a short quoted phrase, the rest in your own words",
+    "standard": "#jotbook-own-words",
+    "fix": "Put the passage in your own words, or keep the quotation to 25 words or fewer."
+  },
+  {
+    "id": "JOT-LICENCE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "\"licence\" is \"CC-BY-4.0\".",
+    "bad": "no licence field",
+    "good": "\"licence\": \"CC-BY-4.0\"",
+    "standard": "#jotbook-file",
+    "fix": "Add \"licence\": \"CC-BY-4.0\"."
+  },
+  {
+    "id": "JOT-FILE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A Jotbook lives at items/jotbooks/<subject>/<slug>.json and a Mind map at items/maps/<subject>/<slug>.json; the folder matches the subject and the kind.",
+    "bad": "items/maps/biol/x.json holding a \"jotbook\"",
+    "good": "items/jotbooks/biol/photosynthesis-limiting-factors.json",
+    "standard": "#jotbook-file",
+    "fix": "Move the file to the folder of its kind and subject, and give it a lower-case hyphenated name."
+  },
+  {
+    "id": "JOT-KEY",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "\"key\" is written by the weekly import, never by hand.",
+    "bad": "\"key\": \"my-key\"",
+    "good": "no key field (the import adds it)",
+    "standard": "#jotbook-file",
+    "fix": "Remove \"key\"; the import writes it after the item is merged."
+  }
+]

@@ -13,7 +13,8 @@
   "rules": {
     "common": "rules/v1/common.rules.json",
     "deck": "rules/v1/deck.rules.json",
-    "clip": "rules/v1/clip.rules.json"
+    "clip": "rules/v1/clip.rules.json",
+    "jotbook": "rules/v1/jotbook.rules.json"
   },
   "commands": {
     "find": "node tools/find.mjs <words…> [--kind deck|clip] [--json]",
@@ -58,7 +59,38 @@
       "assistedBy": { "items": [1, 3], "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$", "requiresSources": true }
     },
     { "kind": "translation", "status": "planned", "path": "items/translations/zh-Hans/<deck-slug>.json" },
-    { "kind": "jotbook", "status": "planned", "path": "items/jotbooks/<subject>/<slug>/" },
+    {
+      "kind": "jotbook",
+      "status": "open",
+      "itemKinds": ["jotbook", "jotbook_map"],
+      "path": "items/jotbooks/<subject lower-case>/<slug>.json",
+      "example": "examples/jotbook.example.json",
+      "schema": "schema/v1/item.schema.json",
+      "format": "atlas-item/1",
+      "rules": "rules/v1/jotbook.rules.json",
+      "checkedWith": "tools/item-rules.mjs, the validator aitutors.me runs (generated there; do not edit)",
+      "optionalFields": ["topic", "assistedBy", "stories", "crossLinks"],
+      "limits": { "jots": 300, "stories": 12, "nodes": 400, "bytes": 1048576, "jotBody": 1200, "mapJotBody": 280, "quoteWords": 25, "years": [3, 13], "topicYears": [7, 11] },
+      "assistedBy": { "items": [1, 3], "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$", "requiresSources": false },
+      "noLinks": true,
+      "key": "written by the weekly import (CJ-… or CM-…); never by hand"
+    },
+    {
+      "kind": "map",
+      "status": "open",
+      "itemKinds": ["map"],
+      "path": "items/maps/<subject lower-case>/<slug>.json",
+      "example": "examples/map.example.json",
+      "schema": "schema/v1/item.schema.json",
+      "format": "atlas-item/1",
+      "rules": "rules/v1/jotbook.rules.json",
+      "checkedWith": "tools/item-rules.mjs, the validator aitutors.me runs (generated there; do not edit)",
+      "optionalFields": ["topic", "assistedBy", "stories", "crossLinks"],
+      "limits": { "jots": 300, "stories": 12, "nodes": 400, "bytes": 1048576, "jotBody": 1200, "mapJotBody": 280, "quoteWords": 25, "years": [3, 13], "topicYears": [7, 11] },
+      "assistedBy": { "items": [1, 3], "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$", "requiresSources": false },
+      "noLinks": true,
+      "key": "written by the weekly import (CJ-… or CM-…); never by hand"
+    },
     { "kind": "paper", "status": "planned", "path": "items/papers/<subject>/<slug>/", "note": "original papers only; never an exam board's" },
     { "kind": "whiteboard", "status": "planned", "path": "items/whiteboards/<subject>/<slug>.json" }
   ],

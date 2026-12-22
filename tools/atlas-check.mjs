@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// atlas-check — checks Academy decks and clips against STANDARD.md.
+// atlas-check — checks Academy decks, clips, Jotbooks and Mind maps against STANDARD.md.
 //
 //   node tools/atlas-check.mjs <file> [<file> …]   check these files
 //   node tools/atlas-check.mjs --changed           files that differ from origin/main
-//   node tools/atlas-check.mjs --all               every deck and clip in items/
+//   node tools/atlas-check.mjs --all               every item in items/
 //
 //   --json                       print one JSON object instead of the lines below (for agents)
 //   --root <repo> --base <ref>   check another checkout (CI: the PR) against a ref
@@ -20,6 +20,7 @@ import {
   SUBJECTS, academy, baseVersion, changedFiles, configure, contentDir, isContentPath, jsonFiles, policy, ptr, rel,
   rules, takenSlugs, topics, wanted,
 } from './lib.mjs';
+import { checkJotbook } from './jotbook-check.mjs';
 
 // ── Rules shared with the product (lib/learner/flashcards.ts) ─────────────────
 
@@ -608,20 +609,25 @@ const EMPTY_TREE = { slugPaths: new Map(), clipPaths: new Map(), titlePaths: new
 export function checkItem(item, where, { tree = EMPTY_TREE, base = null } = {}) {
   const r = new Report(where);
   if (!item || typeof item !== 'object' || Array.isArray(item)) {
-    r.error('ITEM-JSON', '', 'the file must hold one JSON object', 'Make the file one JSON object: { "kind": "deck", … } or { "kind": "clip", … }.');
+    r.error('ITEM-JSON', '', 'the file must hold one JSON object', 'Make the file one JSON object: { "kind": "deck", … }, { "kind": "clip", … } or { "kind": "jotbook", … }.');
     return r;
   }
   const ctx = { ...tree, base };
-  r.kind = item.kind === 'deck' || item.kind === 'clip' ? item.kind : null;
+  const JOT_KINDS = ['jotbook', 'jotbook_map', 'map'];
+  r.kind = item.kind === 'deck' || item.kind === 'clip' || JOT_KINDS.includes(item.kind) ? item.kind : null;
   injectionCheck(item, r);
-  if (item.kind === 'deck') {
+  const inJotFolder = where.startsWith('items/jotbooks/') || where.startsWith('items/maps/');
+  if (inJotFolder || JOT_KINDS.includes(item.kind)) {
+    if (where.startsWith('items/decks/') || where.startsWith('items/clips/')) r.error('ITEM-KIND', '/kind', 'a Jotbook or Mind map belongs in items/jotbooks/ or items/maps/', 'Move the file to items/jotbooks/<subject>/ or items/maps/<subject>/.');
+    checkJotbook(item, where, r, unknownKeys);
+  } else if (item.kind === 'deck') {
     if (where.startsWith('items/clips/')) r.error('ITEM-KIND', '/kind', 'a deck file belongs in items/decks/', 'Move the file to items/decks/<subject>/, or set kind to "clip" if it is a clip.');
     checkDeck(item, where, r, ctx);
   } else if (item.kind === 'clip') {
     if (where.startsWith('items/decks/')) r.error('ITEM-KIND', '/kind', 'a clip file belongs in items/clips/', 'Move the file to items/clips/<subject>/, or set kind to "deck" if it is a deck.');
     checkClip(item, where, r, ctx);
   } else {
-    r.error('ITEM-KIND', '/kind', 'kind must be "deck" or "clip"', 'Set kind to "deck" or "clip"; academy.json lists the open kinds.');
+    r.error('ITEM-KIND', '/kind', 'kind must be "deck", "clip", "jotbook", "jotbook_map" or "map"', 'Set kind to one of the open kinds; academy.json lists them.');
   }
   if (!base && isContentPath(where)) wantedCheck(item, r);
   return r;
@@ -646,7 +652,7 @@ export function checkFile(path, tree = indexTree()) {
 /** Resolve the command line into a list of files to check. */
 export function targets(argv) {
   if (argv.includes('--all')) {
-    return [...jsonFiles(join(contentDir(), 'items', 'decks')), ...jsonFiles(join(contentDir(), 'items', 'clips'))];
+    return ['decks', 'clips', 'jotbooks', 'maps'].flatMap((k) => jsonFiles(join(contentDir(), 'items', k)));
   }
   if (argv.includes('--changed')) {
     return changedFiles()
@@ -705,7 +711,7 @@ export function print(reports) {
   const errors = reports.reduce((n, r) => n + r.errors.length, 0);
   const warnings = reports.reduce((n, r) => n + r.warnings.length, 0);
   console.log('');
-  if (reports.length === 0) console.log('No Atlas decks or clips to check.');
+  if (reports.length === 0) console.log('No Academy items to check.');
   else if (errors) console.log(paint('31', `${errors} to fix.`) + ' Ask your agent: "fix the atlas-check findings" (`--json` gives each one a rule id and a fix).');
   else console.log(paint('32', `All clean.`) + (warnings ? ` ${warnings} warning${warnings === 1 ? '' : 's'} to read; they do not block.` : ''));
   return errors;

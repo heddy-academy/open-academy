@@ -57,7 +57,7 @@ jobs:
         with:
           node-version: 20
 
-      # A fork may only add or edit ONE item, in items/decks/** or items/clips/**
+      # A fork may only add or edit ONE item, in items/decks/**, items/clips/**, items/jotbooks/** or items/maps/**
       # (rule ids PR-ONE-ITEM, PR-SCOPE, PR-CHECKS, PR-DELETE).
       # Branches in this repo belong to maintainers, so they skip it.
       - name: Scope
@@ -77,7 +77,7 @@ jobs:
 
       # Prints the usual ✓ ! ✗ lines, and writes the same findings as JSON (rule id, pointer,
       # fix) into the job summary in a collapsed block, for an agent reading the checks page.
-      - name: Check changed decks and clips
+      - name: Check changed items (decks, clips, Jotbooks, mind maps)
         if: always()
         run: node trusted/tools/atlas-check.mjs --root pr --base "$BASE_SHA" --changed
 
