@@ -324,6 +324,24 @@
     "sum"
    ],
    "imports": true
+  },
+  {
+   "name": "another format (schema atlas-pack/2)",
+   "set": {
+    "/schema": "atlas-pack/2"
+   },
+   "remove": [],
+   "codes": [],
+   "imports": false
+  },
+  {
+   "name": "not a pack (kind map)",
+   "set": {
+    "/kind": "map"
+   },
+   "remove": [],
+   "codes": [],
+   "imports": false
   }
  ]
 }

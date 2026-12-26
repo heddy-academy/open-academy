@@ -224,6 +224,8 @@ export function checkPackFile(item, where, r) {
     else if (id === 'ITEM-PERSONAL-DATA') r.error('ITEM-PERSONAL-DATA', pointerOf(p.place), msg, 'Remove the email address or phone number; a pack names no real person.');
     else r.add('block', id, pointerOf(p.place), msg);
   }
+  // the checker stops listing at 200: a refusal past it would go unseen, so a list that long is itself a refusal
+  if (problems.length >= 200) r.error('PACK-LIMITS', '', 'over 200 problems: fix these and check again', 'Fix the problems listed, then run the check again.');
 
   // What only a GitHub file has: madeBy, the licence, where it sits.
   if (!Array.isArray(item.madeBy) || item.madeBy.length < 1 || item.madeBy.length > 3) {
@@ -251,6 +253,9 @@ export function checkPackFile(item, where, r) {
       }
     });
   }
+  // the checker writes its own schema and kind: a file of another format is refused here, never read as this one
+  if (item.schema !== 'atlas-pack/1') r.error('PACK-SHAPE', '/schema', 'schema must be "atlas-pack/1"', 'Set "schema": "atlas-pack/1".');
+  if (item.kind !== 'pack') r.error('PACK-SHAPE', '/kind', 'kind must be "pack"', 'Set "kind": "pack".');
   if (item.licence !== 'CC-BY-4.0') r.error('PACK-LICENCE', '/licence', 'licence must be "CC-BY-4.0"', 'Set "licence": "CC-BY-4.0".');
 
   const m = /^items\/packs\/([^/]+)\/([^/]+)\.json$/.exec(where);
