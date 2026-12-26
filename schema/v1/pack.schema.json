@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/heddy-academy/open-academy/blob/main/schema/v1/pack.schema.json",
+  "title": "Atlas Learning Pack (atlas-pack/1)",
+  "description": "One Learning Pack for the aitutors.me Atlas: 2 to 8 short lessons, each with something to read, try or write. The shape only; tools/atlas-check.mjs also checks every rule in STANDARD.md (every stop of every slider, every scene reachable, no answer before a try, no links, no personal details, the limits) with tools/pack-rules.mjs, the same checker aitutors.me runs. GENERATED copy in the Academy: edit it in aitutors.me scripts/atlas/academy/pack.schema.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "kind",
+    "title",
+    "promise",
+    "makes",
+    "subject",
+    "years",
+    "topics",
+    "outcomes",
+    "units",
+    "lessons",
+    "madeBy",
+    "licence"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "atlas-pack/1"
+    },
+    "kind": {
+      "const": "pack"
+    },
+    "title": {
+      "$ref": "#/$defs/text",
+      "description": "Up to 48 characters in English and 20 in Chinese. Never \"official\", never a claim to be from aitutors.me."
+    },
+    "promise": {
+      "$ref": "#/$defs/text",
+      "description": "What the learner will do, up to 120 characters."
+    },
+    "makes": {
+      "$ref": "#/$defs/text",
+      "description": "What the learner ends up with, up to 80 characters."
+    },
+    "subject": {
+      "enum": [
+        "MATH",
+        "ENLA",
+        "BIOL",
+        "CHEM",
+        "PHYS",
+        "HIST",
+        "GEOG"
+      ],
+      "description": "The folder under items/packs/ is this code in lower case."
+    },
+    "years": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 13
+      },
+      "description": "One to three school years in a row."
+    },
+    "topics": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string"
+      },
+      "description": "Up to 6 topic ids from topics/*.json, of this subject and these years (Years 7 to 11 only). [] otherwise."
+    },
+    "outcomes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "words": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "word",
+          "means"
+        ],
+        "properties": {
+          "word": {
+            "$ref": "#/$defs/text"
+          },
+          "means": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "clipIdeas": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lesson",
+          "about"
+        ],
+        "properties": {
+          "lesson": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "about": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "description": "A video idea in words, never a link. We choose and watch any clip ourselves."
+    },
+    "assistedBy": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$"
+      },
+      "description": "The AI agents that helped, e.g. [\"claude-code\"]. Never the same as madeBy."
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "lessons"
+        ],
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "lessons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            }
+          }
+        }
+      },
+      "description": "Every lesson once, in order."
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/lesson"
+      }
+    },
+    "madeBy": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+      },
+      "description": "The GitHub handles of the people who made it, without \"@\"."
+    },
+    "licence": {
+      "const": "CC-BY-4.0"
+    }
+  },
+  "$defs": {
+    "text": {
+      "description": "A text: { \"en\": \"…\", \"zh\": \"…\" }. English is required; Chinese is all or nothing across the pack. A bare string is its English.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "zh": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "no",
+        "title",
+        "why",
+        "minutes",
+        "sources",
+        "steps"
+      ],
+      "properties": {
+        "no": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "1, 2, 3 … with no gaps."
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "why": {
+          "$ref": "#/$defs/text"
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 25
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": "Where this lesson's facts come from, in plain words. Our reviewer reads them; learners never do."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "read",
+                  "try",
+                  "story",
+                  "model",
+                  "make",
+                  "cards",
+                  "line"
+                ],
+                "description": "read: a text. try / story / model / make: one object (see STANDARD.md, Learning Packs). cards: 2 to 12 { front, back }. line: one question and up to 3 sentence starters, which the learner answers in their own words."
+              }
+            },
+            "description": "One step of a lesson. The fields of each object are listed in STANDARD.md and checked by tools/pack-check.mjs."
+          }
+        }
+      }
+    }
+  }
+}

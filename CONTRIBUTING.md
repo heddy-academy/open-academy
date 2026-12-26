@@ -2,7 +2,7 @@
 
 **English** · [简体中文](CONTRIBUTING.zh-CN.md)
 
-The Atlas is the free library of flashcard decks, video clips, Jotbooks and mind maps at
+The Atlas is the free library of flashcard decks, video clips, Jotbooks, mind maps and Learning Packs at
 [aitutors.me/atlas](https://aitutors.me/atlas). You can add to it with your own AI agent.
 Your agent makes the file, a bot checks it, a person reads it, and it goes live with your name.
 
@@ -18,9 +18,11 @@ Your agent makes the file, a bot checks it, a person reads it, and it goes live 
 
 - **Adults only.** Teachers, tutors, parents and anyone who knows a subject well. Children make
   cards in their own aitutors.me account, where nobody else sees them, and never need GitHub.
-- **What is open:** card decks, clips, Jotbooks and mind maps. Chinese translations come later.
+- **What is open:** card decks, clips, Jotbooks, mind maps and Learning Packs. Chinese translations come later.
 - **Jotbooks and mind maps are your own work.** Your own notes in your own words, written for anyone.
   Never a child's notes and never anyone's name; the checker refuses names after words like "my pupil".
+- **Learning Packs are your own work too,** and they wait after the merge: a person at aitutors.me
+  finishes every object in the pack before it goes live (below).
 - **Pick a topic** from [WANTED.md](WANTED.md). Its link opens an issue that claims the
   topic, so two people do not make the same thing.
 - **Read the rules once:** [STANDARD.md](STANDARD.md). It is short, with an example of
@@ -71,6 +73,9 @@ Then ask: *use the atlas skill to make an Atlas deck: Year 8 biology, photosynth
    [`examples/map.example.json`](examples/map.example.json) to `items/jotbooks/<subject>/<slug>.json` or
    `items/maps/<subject>/<slug>.json`. It holds no links, so it needs no `sources`: name a book or video in
    each jot's `from` ([Jotbooks and Mind maps](STANDARD.md#jotbooks-and-mind-maps)).
+   For a Learning Pack, copy [`examples/pack.example.json`](examples/pack.example.json) to
+   `items/packs/<subject>/<slug>.json`. It holds no links and no pictures: a clip is an idea in words, and
+   each lesson names its sources in words ([Learning Packs](STANDARD.md#learning-packs)).
    If an AI agent helped, add `--assisted-by claude-code` (or `codex`): it fills in `assistedBy`, and you
    then list the pages you checked in `sources` ([Made with an AI agent](STANDARD.md#assisted-by)).
 4. Fill it in, then check it until the last line says **All clean.**:
@@ -95,6 +100,12 @@ One item per pull request, and at most three open pull requests at a time.
    `CJ-BIOL-Y8-G001`), written back into your file, and a changed file later becomes a new edition. Your
    GitHub handle appears on the item ("By @your-handle") and in the README's Makers list.
 
+**A Learning Pack waits one step more.** After the weekly import it sits on our review desk, where a
+person opens and finishes every object in it once (a try-it model, a story, a 3D model, a canvas). Only
+then does it go live, with its key (such as `CP-MATH-0001`) and "By @your-handle". The key is not written
+back into your file. If something needs changing, we say what in your pull request or a new issue, and you
+send the change as a new pull request; a changed pack waits on the desk again.
+
 Everything in this repository is published under [CC BY 4.0](LICENSE.md). By opening the pull
 request you agree to that, and confirm the work is your own.
 
@@ -107,8 +118,8 @@ give it the issue number: the `atlas` skill knows what to do.
 
 ## Anything else
 
-A pull request from a fork may only change `items/decks/`, `items/clips/`, `items/jotbooks/` and
-`items/maps/`; the check fails
+A pull request from a fork may only change `items/decks/`, `items/clips/`, `items/jotbooks/`,
+`items/maps/` and `items/packs/`; the check fails
 anything else. For the tools, the Standard, the README or the plugins, please
 [open an issue](https://github.com/heddy-academy/open-academy/issues/new/choose) first.
 

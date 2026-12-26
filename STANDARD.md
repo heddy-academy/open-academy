@@ -2,7 +2,7 @@
 
 **English** · [简体中文](STANDARD.zh-CN.md)
 
-What a good Atlas deck, clip, Jotbook and Mind map look like. Every rule has a bad and a good example.
+What a good Atlas deck, clip, Jotbook, Mind map and Learning Pack look like. Every rule has a bad and a good example.
 Rules marked ⚙ are checked by `node tools/atlas-check.mjs`. The rest are checked by a person
 who reads every card and jot and watches every chapter.
 
@@ -17,6 +17,7 @@ file and a one-sentence fix.
 - [Decks](#decks)
 - [Clips](#clips)
 - [Jotbooks and Mind maps](#jotbooks-and-mind-maps)
+- [Learning Packs](#learning-packs)
 - [Every item](#every-item)
 - [Pull requests](#pull-requests)
 - [After you open the pull request](#after-you-open-the-pull-request)
@@ -349,6 +350,177 @@ reviewer looks closely. Never copy a page of a textbook or a revision guide.
 - No `key`: the weekly import writes it (such as `CJ-BIOL-Y8-G001`) after the item is merged. A
   changed file becomes a new edition with a new key; whoever kept a copy of the earlier edition keeps it.
 
+## Learning Packs
+
+A **Learning Pack** is 2 to 8 short lessons on one subject, for one to three school years. Each lesson
+has something to read, something to do, and a line the learner writes in their own words. Something to
+do is one of four **objects**, drawn by our own players from your data: a **try-it model** (move a
+slider, guess, then see), a **choice story** (decide where to look next, with sources), a **3D model**
+(turn it, open it, answer one question) and a **make-it canvas** (build a picture from a text). Cards
+work too.
+
+One file each: `items/packs/<subject>/<slug>.json`. Start from
+[`examples/pack.example.json`](examples/pack.example.json), a made-up two-lesson Year 7 Maths pack. The
+full shape is in [`schema/v1/pack.schema.json`](schema/v1/pack.schema.json) (format `atlas-pack/1`, the
+same format aitutors.me reads when a creator's agent sends a pack from the site), and
+`tools/pack-rules.mjs` is the same checker aitutors.me runs.
+
+**A pack waits after it is merged.** Our weekly import brings it to our review desk, where a person
+opens and finishes **every** object once before the pack can go live (see
+[The review](#pack-review)). Until then it is not on the Atlas.
+
+<a id="pack-format"></a>
+### 1. The format ⚙
+
+`"schema": "atlas-pack/1"`, `"kind": "pack"`, and only the fields of the format: `title`, `promise`
+(what the learner will do), `makes` (what they end up with), `subject`, `years`, `topics`, `outcomes`,
+`words` (optional word list), `clipIdeas` (optional), `assistedBy`, `units`, `lessons`, plus the file's
+own `madeBy` and `licence`.
+
+> ✗ **Bad:** `"colour": "red"` at the top of the pack, or a `"score"` on a step.
+>
+> ✓ **Good:** only the fields in the schema.
+
+<a id="pack-identity"></a>
+### 2. Title, subject, years and topics ⚙
+
+- `title`: up to 48 characters (20 in Chinese). Never "official", never a claim to come from aitutors.me.
+- `subject`: the code of one of seven subjects: `MATH`, `ENLA`, `BIOL`, `CHEM`, `PHYS`, `HIST`, `GEOG`.
+  The folder is the same code in lower case (`items/packs/math/`).
+- `years`: one to three school years in a row, from 3 to 13: `[7]` or `[7, 8]`.
+- `topics`: up to 6 topic ids from [`topics/`](topics/) of this subject and these years (Years 7 to 11
+  only), or `[]`. Find one with `node tools/find.mjs <words>`.
+
+> ✗ **Bad:** `"subject": "Maths"`, `"years": [7, 9]`, `"title": { "en": "The official doubling pack" }`.
+>
+> ✓ **Good:** `"subject": "MATH"`, `"years": [7]`, `"topics": ["m21"]`.
+
+<a id="pack-text"></a>
+### 3. Text ⚙
+
+- Every text is `{ "en": "…", "zh": "…" }`. English is required. Chinese is all or nothing: give `"zh"`
+  everywhere, or nowhere (an English-only pack is fine).
+- Plain text: no web addresses, no HTML or Markdown, no pictures or files. A clip is an idea in words in
+  `clipIdeas`; we choose and watch any clip ourselves.
+- Your own words, British spelling, words a learner of that year can read. Say so when a person is
+  invented. A quotation longer than 25 words, or a sum that does not add up, gets a warning.
+
+> ✗ **Bad:** "See www.example.org", "Start at `<b>`zero`</b>`", Chinese in an `"en"`.
+>
+> ✓ **Good:** "Start at zero. Make one jump, then the same jump again."
+
+<a id="pack-lessons"></a>
+### 4. Units and lessons ⚙
+
+- `units`: 1 to 3, each with a `title` and its `lessons` by number; every lesson once, in order.
+- `lessons`: 2 to 8, numbered 1, 2, 3 …, each 10 to 25 `minutes`, with a `title`, a `why` and
+  `sources` (where its facts come from, in plain words; our reviewer reads them, learners never do).
+- `steps`: 2 to 8 in a lesson, at most 2 objects, and at least one thing to do. A step is `read`
+  (`text`, up to 1,200 characters), `cards` (2 to 12 `{ front, back }`), `line` (an `ask` and up to 3
+  sentence `starters`), or an object: `try`, `story`, `model` or `make`.
+- Nothing is timed, scored or ranked, and no answer shows before the learner has tried. A pack from
+  GitHub carries its own steps: it does not point at a Jotbook or Mind map.
+
+> ✗ **Bad:** a lesson that is only a read step, or a lesson of 40 minutes.
+>
+> ✓ **Good:** read, try, then a line to write, in 15 minutes.
+
+<a id="pack-try"></a>
+### 5. Try-it model ⚙
+
+The learner moves a slider, guesses, then sees. Fields: `ref`, `title`, `words` (the picture in words),
+`view` (`number_line`, `thermometer`, `times_table`, `bars`, `line_graph`, `circuit` or `pulse`), `ask`,
+`inputs` (1 to 3 sliders, up to 41 stops each), `rule`, the view's own fields (`scale`, `start` …),
+`guess`, `tries` (1 to 4), `both_signs` (optional), `notice` (1 to 3 starters) and `afterwards`
+(optional, shown only after the first look). The rule uses numbers, the sliders' names,
+`+ - * / ^2` and brackets. The checker works it out at **every** stop: never a division by zero, never
+more than two decimal places, always inside the picture and within reach of the guess.
+
+> ✗ **Bad:** `"rule": "12 / (n - 3)"` with a slider that reaches 3.
+>
+> ✓ **Good:** `"rule": "n * 2"` on a scale from 0 to 20, with n from 1 to 10.
+
+<a id="pack-story"></a>
+### 6. Choice story ⚙
+
+The learner decides where to look next, then writes a line. `scenes`: 2 to 24, up to 400 characters,
+the first one opens the story, each with 2 to 4 `choices` (`{ to, text }`) or `"end": true`. Every scene
+is reachable, and a learner can always finish. `sources`: up to 8, each with `who`, `when`, `written`
+(where it is written), `says` (in your words) and `find` (where to find it), each shown by a scene;
+`need` says how many to open before writing. `close` holds the question and a sentence starter. `now`,
+shown only after the learner's line, says what historians say now; a History story must have it. No
+choice is marked right or wrong, and nothing is scored.
+
+> ✗ **Bad:** a scene that no choice leads to, or a choice marked "wrong".
+>
+> ✓ **Good:** every scene reachable, every way passes a source and reaches an end.
+
+<a id="pack-model"></a>
+### 7. 3D model ⚙
+
+Built from our parts, never an uploaded file. `words` describes the whole picture, so nobody needs
+colour, turning or dragging. `samples`: 1 to 4 (keys A to D), each with its `name`, `words` and
+`parts` (up to 60 in all): `ball`, `rod`, `block`, `tube` or `layer`, size 1 to 3, a `place` of three
+whole numbers, and a `label` (up to 12 different labels; no two parts in one place). `open`: one way
+(`apart`, `layers` or `slice`) with words. One `question`, 0 or 2 to 4 `choices` (none marked right),
+and `afterwards`, shown only after the answer.
+
+> ✗ **Bad:** a part with no label, or two parts that differ only by colour.
+>
+> ✓ **Good:** every part labelled, the model described in words.
+
+<a id="pack-make"></a>
+### 8. Make-it canvas ⚙
+
+The learner taps pieces onto squared paper, moves them with arrows, chooses a light and a weather, and
+presses Done. `task`, `text` (your own words, up to 800 characters), `pieces` (1 to 12), `lights` and
+`weathers` (0 to 6 each), each `{ key, name }` with a key of small letters and hyphens, and `back`: what
+the learner points to at the end. We draw each piece from our own set; a pack carries no pictures.
+Never a task that needs dragging, and never a "right" picture to match.
+
+> ✗ **Bad:** `"key": "Tree 1"`, or "Make it look like this picture".
+>
+> ✓ **Good:** `"key": "tree"`, and "Build the place the text describes".
+
+<a id="pack-no-names"></a>
+### 9. Your own work, no personal details ⚙
+
+A pack is a grown-up's own work, written for anyone. Never a child's work, and never anyone's name. The
+checker refuses an email address or phone number, a name after words like "my pupil", a postcode, an
+@handle and a school's name. (On the site these last four are a note for the reviewer, who can ask the
+maker; a GitHub file has no account to ask, so here they stop the file.)
+
+> ✗ **Bad:** "My pupil Daniel made one jump."
+>
+> ✓ **Good:** "A learner made one jump."
+
+<a id="pack-limits"></a>
+### 10. Limits ⚙
+
+At most 1 MB in all and 120 KB a lesson. Up to 6 outcomes, 16 words, 8 clip ideas, 3 units, 8 lessons,
+8 steps a lesson, 2 objects a lesson and 12 cards a step. A title is at most 48 characters, a promise and
+an outcome 120, a read step 1,200.
+
+<a id="pack-file"></a>
+### 11. The file ⚙
+
+- `items/packs/<subject>/<slug>.json`, the subject's code in lower case, a lower-case hyphenated name:
+  `items/packs/math/doubling-on-a-number-line.json`.
+- `madeBy` holds your GitHub handle (see [A person is the maker](#made-by)); `assistedBy` names an AI
+  agent that helped, if one did.
+- `"licence": "CC-BY-4.0"`.
+- No `key`: the key (such as `CP-MATH-0001`) is given on our review desk. A changed file comes in as a
+  new version and waits on the desk again; once a pack has been live, its new version becomes its next
+  edition, and learners already in it stay on their edition.
+
+<a id="pack-review"></a>
+### 12. The review
+
+A person at aitutors.me reads every lesson and opens and finishes every object once, on our review
+desk, before the pack can go live. There is no exception. Until then the merged file is in the Academy
+but not on the Atlas. If something needs changing, the reviewer says what in your pull request (or in a
+new issue), and you send the change as a new pull request.
+
 ## Every item
 
 These rules hold for every kind of item.
@@ -357,7 +529,7 @@ These rules hold for every kind of item.
 ### One JSON object, known fields only ⚙
 
 The file holds one JSON object whose `kind` is an open kind (`"deck"`, `"clip"`, `"jotbook"`,
-`"jotbook_map"` or `"map"`), in that kind's folder, with only the fields its schema lists. Decks and
+`"jotbook_map"`, `"map"` or `"pack"`), in that kind's folder, with only the fields its schema lists. Decks and
 clips may also carry `sources` and `assistedBy`; Jotbooks and Mind maps may carry `assistedBy`.
 
 > ✗ **Bad:** `"kind": "flashcards"`, or a field such as `"notes"` the schema does not list.

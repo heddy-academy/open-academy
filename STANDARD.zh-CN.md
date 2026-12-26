@@ -2,7 +2,7 @@
 
 [English](STANDARD.md) · **简体中文**
 
-这份标准说明一套好的 Atlas 卡组、一条好的 Atlas 短片、一本好的批注本和一张好的思维导图应该是什么样子。每条规则都配有反例和正例。标 ⚙ 的规则由 `node tools/atlas-check.mjs` 自动检查，其余由审核人逐张读卡、逐条读批注、逐段看片来把关。
+这份标准说明一套好的 Atlas 卡组、一条好的 Atlas 短片、一本好的批注本、一张好的思维导图和一个好的学习包应该是什么样子。每条规则都配有反例和正例。标 ⚙ 的规则由 `node tools/atlas-check.mjs` 自动检查，其余由审核人逐张读卡、逐条读批注、逐段看片来把关。
 
 本标准只描述**内容本身**，不涉及怎么用它来教。人和 AI 助手都按同一套标准来做。
 
@@ -12,6 +12,7 @@
 - [卡组](#卡组)
 - [短片](#短片)
 - [批注本和思维导图](#jotbooks-and-mind-maps)
+- [学习包](#learning-packs)
 - [每份内容都要遵守](#every-item)
 - [Pull Request 规则](#pull-requests)
 - [提交 Pull Request 之后](#提交-pull-request-之后)
@@ -299,6 +300,122 @@
 - `"licence": "CC-BY-4.0"`。
 - 不要写 `key`：合并之后，每周导入时会写上（例如 `CJ-BIOL-Y8-G001`）。文件改动后会成为新的一版，有新的编号；收录过旧版的人，手里的还是旧版。
 
+<a id="learning-packs"></a>
+## 学习包
+
+**学习包**（Learning Pack）是一个科目的 2 到 8 节短课，适合一到三个连续的学年（Year）。每节课都有要读的内容、要做的事，以及学习者用自己的话写下的一句话。要做的事是四种**互动对象**之一，由我们自己的播放器根据你的数据画出来：**动手试模型**（拖动滑块，先猜再看）、**选择故事**（决定下一步看哪里，带史料）、**3D 模型**（转动、拆开，回答一个问题）和**动手画布**（根据一段文字搭出一幅画面）。也可以用闪卡。
+
+一个学习包一个文件：`items/packs/<科目>/<slug>.json`。可以从 [`examples/pack.example.json`](examples/pack.example.json) 开始，这是一个虚构的 Year 7（7 年级）数学学习包，有两节课。完整格式见 [`schema/v1/pack.schema.json`](schema/v1/pack.schema.json)（格式 `atlas-pack/1`，和创作者的 AI 助手从网站上提交学习包时 aitutors.me 读取的格式相同）；`tools/pack-rules.mjs` 就是 aitutors.me 用的同一套检查。
+
+**学习包合并之后还要等。**每周导入会把它送到我们的审核台，审核人要把**每一个**互动对象都打开并完整做一遍，学习包才能上线（见[审核](#pack-review)）。在那之前，它不会出现在 Atlas 上。
+
+<a id="pack-format"></a>
+### 1. 格式 ⚙
+
+`"schema": "atlas-pack/1"`、`"kind": "pack"`，只用格式里的字段：`title`、`promise`（学习者要做什么）、`makes`（最后会得到什么）、`subject`、`years`、`topics`、`outcomes`、`words`（可选的词汇表）、`clipIdeas`（可选）、`assistedBy`、`units`、`lessons`，再加上文件自己的 `madeBy` 和 `licence`。
+
+> ✗ **反例：**在学习包顶层写 `"colour": "red"`，或在某一步写 `"score"`。
+>
+> ✓ **正例：**只用 schema 里列出的字段。
+
+<a id="pack-identity"></a>
+### 2. 标题、科目、学年和话题 ⚙
+
+- `title`：英文最多 48 个字符，中文最多 20 个字。不能写"official"（官方），也不能声称来自 aitutors.me。
+- `subject`：七个科目之一的代码：`MATH`、`ENLA`、`BIOL`、`CHEM`、`PHYS`、`HIST`、`GEOG`。文件夹用同一个代码的小写（`items/packs/math/`）。
+- `years`：一到三个连续的学年，3 到 13：`[7]` 或 `[7, 8]`。
+- `topics`：最多 6 个 [`topics/`](topics/) 里同一科目、这些学年的话题编号（只用于 Year 7 到 Year 11），否则写 `[]`。可以用 `node tools/find.mjs <关键词>` 查找。
+
+> ✗ **反例：**`"subject": "Maths"`、`"years": [7, 9]`、`"title": { "en": "The official doubling pack" }`。
+>
+> ✓ **正例：**`"subject": "MATH"`、`"years": [7]`、`"topics": ["m21"]`。
+
+<a id="pack-text"></a>
+### 3. 文字 ⚙
+
+- 每段文字都是 `{ "en": "…", "zh": "…" }`。英文必填。中文要么处处都有，要么一处都没有（只有英文的学习包也可以）。
+- 只用纯文本：不能有网址、HTML 或 Markdown，不能有图片或文件。短片只能在 `clipIdeas` 里用文字提个想法；短片由我们自己挑选、自己看过。
+- 用自己的话，英式拼写，用那个学年的学习者读得懂的词。人物是虚构的就说明是虚构的。超过 25 个词的引用、算不对的算式，都会收到提醒。
+
+> ✗ **反例：**"See www.example.org"、"Start at `<b>`zero`</b>`"，或在 `"en"` 里写中文。
+>
+> ✓ **正例：**"Start at zero. Make one jump, then the same jump again."
+
+<a id="pack-lessons"></a>
+### 4. 单元和课 ⚙
+
+- `units`：1 到 3 个，每个有 `title` 和按编号列出的 `lessons`；每节课只出现一次，按顺序排。
+- `lessons`：2 到 8 节，编号 1、2、3……，每节 10 到 25 分钟（`minutes`），有 `title`、`why` 和 `sources`（这节课的事实从哪里来，用文字写；只给审核人看，学习者看不到）。
+- `steps`：每节课 2 到 8 步，最多 2 个互动对象，至少有一件要做的事。一步可以是 `read`（`text`，最多 1,200 个字符）、`cards`（2 到 12 张 `{ front, back }`）、`line`（一个 `ask` 和最多 3 个句子开头 `starters`），或一个互动对象：`try`、`story`、`model` 或 `make`。
+- 不计时、不打分、不排名，学习者试之前绝不给出答案。从 GitHub 提交的学习包自带所有步骤，不指向批注本或思维导图。
+
+> ✗ **反例：**一节课只有一个阅读步骤，或一节课 40 分钟。
+>
+> ✓ **正例：**先读，再动手试，最后写一句话，共 15 分钟。
+
+<a id="pack-try"></a>
+### 5. 动手试模型 ⚙
+
+学习者拖动滑块，先猜，再看结果。字段：`ref`、`title`、`words`（用文字描述画面）、`view`（`number_line`、`thermometer`、`times_table`、`bars`、`line_graph`、`circuit` 或 `pulse`）、`ask`、`inputs`（1 到 3 个滑块，每个最多 41 档）、`rule`、这种视图自己的字段（`scale`、`start` 等）、`guess`、`tries`（1 到 4）、`both_signs`（可选）、`notice`（1 到 3 个句子开头）和 `afterwards`（可选，第一次看完结果后才显示）。规则只能用数字、滑块的名字、`+ - * / ^2` 和括号。检查会在**每一档**都算一遍：不能除以零，小数不能超过两位，结果始终在画面内，猜测滑块也够得着。
+
+> ✗ **反例：**`"rule": "12 / (n - 3)"`，而滑块能取到 3。
+>
+> ✓ **正例：**`"rule": "n * 2"`，刻度从 0 到 20，n 从 1 到 10。
+
+<a id="pack-story"></a>
+### 6. 选择故事 ⚙
+
+学习者决定下一步看哪里，最后写一句话。`scenes`：2 到 24 个场景，每个最多 400 个字符，第一个是故事的开头；每个场景有 2 到 4 个选择（`{ to, text }`），或写 `"end": true`。每个场景都要能到达，学习者也总能走到结尾。`sources`：最多 8 份史料，每份都要有 `who`、`when`、`written`（写在哪里）、`says`（用你自己的话）和 `find`（在哪里能找到），并且由某个场景展示；`need` 表示写之前要打开几份。`close` 放最后的问题和句子开头。`now` 在学习者写完之后才显示，说明历史学家现在怎么看；历史故事必须有它。没有哪个选择被标成对或错，也不打分。
+
+> ✗ **反例：**没有任何选择通向的场景，或标成"错误"的选择。
+>
+> ✓ **正例：**每个场景都能到达，每条路都经过一份史料并走到结尾。
+
+<a id="pack-model"></a>
+### 7. 3D 模型 ⚙
+
+用我们的零件搭，绝不上传文件。`words` 用文字描述整个画面，不靠颜色、转动或拖动也能看懂。`samples`：1 到 4 个样本（编号 A 到 D），每个有 `name`、`words` 和 `parts`（总共最多 60 个）：`ball`、`rod`、`block`、`tube` 或 `layer`，大小 1 到 3，`place` 是三个整数，还有 `label`（最多 12 种不同的标签；两个零件不能放在同一位置）。`open`：一种拆开方式（`apart`、`layers` 或 `slice`），附文字说明。一个 `question`，0 个或 2 到 4 个 `choices`（不标正确答案），以及回答之后才显示的 `afterwards`。
+
+> ✗ **反例：**没有标签的零件，或只靠颜色区分的两个零件。
+>
+> ✓ **正例：**每个零件都有标签，整个模型有文字描述。
+
+<a id="pack-make"></a>
+### 8. 动手画布 ⚙
+
+学习者把零件点到方格纸上，用箭头移动，选光线和天气，再点"完成"。字段：`task`、`text`（你自己写的文字，最多 800 个字符）、`pieces`（1 到 12 个）、`lights` 和 `weathers`（各 0 到 6 个），每个都是 `{ key, name }`，key 用小写字母和连字符；还有 `back`：最后请学习者指出的地方。每个零件由我们从自己的图库里画；学习包里不带图片。绝不能要求拖动，也绝不能有一幅"正确"的图去对照。
+
+> ✗ **反例：**`"key": "Tree 1"`，或 "Make it look like this picture"。
+>
+> ✓ **正例：**`"key": "tree"`，以及 "Build the place the text describes"。
+
+<a id="pack-no-names"></a>
+### 9. 自己的作品，不含个人信息 ⚙
+
+学习包是成年人自己的作品，写给所有人看。绝不能是孩子的作品，也绝不能出现任何人的名字。检查会拒绝邮箱地址或电话号码、"my pupil" 之类说法后面跟着的名字、邮编、@用户名和学校名称。（在网站上，后四种只是给审核人的提示，审核人可以去问制作者；GitHub 上的文件没有账号可问，所以这里会直接拦下。）
+
+> ✗ **反例：**"My pupil Daniel made one jump."
+>
+> ✓ **正例：**"A learner made one jump."
+
+<a id="pack-limits"></a>
+### 10. 上限 ⚙
+
+整个学习包最多 1 MB，每节课最多 120 KB。最多 6 个学习目标、16 个词、8 个短片想法、3 个单元、8 节课、每节课 8 步、每节课 2 个互动对象、每步 12 张闪卡。标题最多 48 个字符，promise 和每个学习目标最多 120 个，一个阅读步骤最多 1,200 个。
+
+<a id="pack-file"></a>
+### 11. 文件本身 ⚙
+
+- `items/packs/<科目>/<slug>.json`，科目代码用小写，文件名用小写字母和连字符：`items/packs/math/doubling-on-a-number-line.json`。
+- `madeBy` 填你的 GitHub 用户名（见[制作者是人](#made-by)）；如果有 AI 助手帮忙，在 `assistedBy` 里写上它的名字。
+- `"licence": "CC-BY-4.0"`。
+- 不要写 `key`：编号（例如 `CP-MATH-0001`）在我们的审核台上给出。文件改动后会作为新版本进来，再次在审核台上等待；学习包上线过之后，新版本就成为它的下一版（edition），已经在学的学习者留在自己那一版。
+
+<a id="pack-review"></a>
+### 12. 审核
+
+aitutors.me 的审核人会读完每一节课，并在审核台上把每一个互动对象都打开、完整做一遍，学习包才能上线。没有例外。在那之前，合并后的文件在 Academy 里，但不在 Atlas 上。如果需要修改，审核人会在你的 Pull Request（或一个新 issue）里说明要改什么，你再用一个新的 Pull Request 提交修改。
+
 <a id="every-item"></a>
 ## 每份内容都要遵守
 
@@ -307,7 +424,7 @@
 <a id="item-format"></a>
 ### 一个 JSON 对象，只用已知字段 ⚙
 
-文件里是一个 JSON 对象，`kind` 是已开放的类型之一（`"deck"`、`"clip"`、`"jotbook"`、`"jotbook_map"` 或 `"map"`），放在对应的文件夹里，只使用 schema 里列出的字段。卡组和短片也可以带 `sources` 和 `assistedBy`；批注本和思维导图可以带 `assistedBy`。
+文件里是一个 JSON 对象，`kind` 是已开放的类型之一（`"deck"`、`"clip"`、`"jotbook"`、`"jotbook_map"`、`"map"` 或 `"pack"`），放在对应的文件夹里，只使用 schema 里列出的字段。卡组和短片也可以带 `sources` 和 `assistedBy`；批注本和思维导图可以带 `assistedBy`。
 
 > ✗ **反例：**`"kind": "flashcards"`，或者 schema 里没有的字段，比如 `"notes"`。
 >
