@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../schema/v1/pack.schema.json",
+  "schema": "atlas-pack/1",
+  "kind": "pack",
+  "title": {
+    "en": "Halfway between two numbers",
+    "zh": "两个数正中间的数"
+  },
+  "promise": {
+    "en": "Guess the middle of two numbers, then see where it really is.",
+    "zh": "先猜两个数的正中间在哪里，再看看它到底在哪儿。"
+  },
+  "makes": {
+    "en": "My own way to find the middle, in my words",
+    "zh": "我自己找正中间的方法，用我自己的话写"
+  },
+  "subject": "MATH",
+  "years": [
+    7
+  ],
+  "topics": [
+    "m21"
+  ],
+  "outcomes": [
+    {
+      "en": "Find the number halfway between two numbers on a number line",
+      "zh": "在数轴上找出两个数正中间的数"
+    },
+    {
+      "en": "Explain why adding the two numbers and halving gives the middle",
+      "zh": "解释为什么把两个数相加再除以 2 就得到正中间"
+    }
+  ],
+  "words": [
+    {
+      "word": {
+        "en": "Halfway",
+        "zh": "正中间"
+      },
+      "means": {
+        "en": "The same distance from both numbers",
+        "zh": "到两个数的距离一样远"
+      }
+    }
+  ],
+  "clipIdeas": [
+    {
+      "lesson": 1,
+      "about": "Finding the middle of a gap on a number line"
+    }
+  ],
+  "assistedBy": [
+    "Claude"
+  ],
+  "units": [
+    {
+      "title": {
+        "en": "The middle of a gap",
+        "zh": "间隔的正中间"
+      },
+      "lessons": [
+        1,
+        2
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "no": 1,
+      "title": {
+        "en": "Meet in the middle",
+        "zh": "在中间相遇"
+      },
+      "why": {
+        "en": "See the middle as the point the same distance from both ends.",
+        "zh": "把正中间看成到两端距离相等的点。"
+      },
+      "minutes": 15,
+      "sources": [
+        "Our own maths. No outside facts."
+      ],
+      "steps": [
+        {
+          "type": "read",
+          "text": {
+            "en": "Put a finger on each number. Move both fingers towards each other one step at a time. Where they meet is halfway.",
+            "zh": "两只手指各放在一个数上，每次各向中间移动一格。两只手指相遇的地方就是正中间。"
+          }
+        },
+        {
+          "type": "try",
+          "ref": "middle",
+          "title": {
+            "en": "Find the middle",
+            "zh": "找出正中间"
+          },
+          "words": {
+            "en": "A number line from 0 to 20 with two numbers marked.",
+            "zh": "一条从 0 到 20 的数轴，上面标出两个数。"
+          },
+          "view": "number_line",
+          "ask": {
+            "en": "Choose the two end numbers.",
+            "zh": "选出两端的数。"
+          },
+          "inputs": [
+            {
+              "name": "a",
+              "label": {
+                "en": "Smaller number",
+                "zh": "较小的数"
+              },
+              "said": {
+                "en": "The smaller number was",
+                "zh": "较小的数是"
+              },
+              "from": 0,
+              "to": 8,
+              "step": 2,
+              "start": 2
+            },
+            {
+              "name": "b",
+              "label": {
+                "en": "Bigger number",
+                "zh": "较大的数"
+              },
+              "said": {
+                "en": "The bigger number was",
+                "zh": "较大的数是"
+              },
+              "from": 10,
+              "to": 20,
+              "step": 2,
+              "start": 14
+            }
+          ],
+          "rule": "(a + b) / 2",
+          "scale": {
+            "from": 0,
+            "to": 20
+          },
+          "start": 0,
+          "guess": {
+            "kind": "number",
+            "ask": {
+              "en": "Where is the middle? Move your marker.",
+              "zh": "正中间在哪里？移动你的标记。"
+            },
+            "from": 0,
+            "to": 20,
+            "step": 1
+          },
+          "tries": 2,
+          "notice": [
+            {
+              "en": "When I move the bigger number up by 2 …",
+              "zh": "当我把较大的数加 2 时……"
+            }
+          ]
+        },
+        {
+          "type": "line",
+          "ref": "how",
+          "ask": {
+            "en": "How could you find the middle without a number line?",
+            "zh": "不用数轴，你怎样找出正中间？"
+          },
+          "starters": [
+            {
+              "en": "To find the middle, I …",
+              "zh": "要找出正中间，我……"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "title": {
+        "en": "Middles to practise",
+        "zh": "练习找正中间"
+      },
+      "why": {
+        "en": "Practise finding middles you can use in everyday sums.",
+        "zh": "练习日常计算中用得上的正中间。"
+      },
+      "minutes": 10,
+      "sources": [
+        "Our own maths. No outside facts."
+      ],
+      "steps": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "front": {
+                "en": "Halfway between 4 and 10",
+                "zh": "4 和 10 的正中间"
+              },
+              "back": {
+                "en": "7",
+                "zh": "7"
+              }
+            },
+            {
+              "front": {
+                "en": "Halfway between 10 and 30",
+                "zh": "10 和 30 的正中间"
+              },
+              "back": {
+                "en": "20",
+                "zh": "20"
+              }
+            },
+            {
+              "front": {
+                "en": "Halfway between 0 and 15",
+                "zh": "0 和 15 的正中间"
+              },
+              "back": {
+                "en": "7.5",
+                "zh": "7.5"
+              }
+            }
+          ]
+        },
+        {
+          "type": "line",
+          "ref": "tell",
+          "ask": {
+            "en": "Which middle was not a whole number? Why did that happen?",
+            "zh": "哪个正中间不是整数？为什么会这样？"
+          },
+          "starters": [
+            {
+              "en": "It was not a whole number because …",
+              "zh": "它不是整数，因为……"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "madeBy": [
+    "heddy-academy"
+  ],
+  "licence": "CC-BY-4.0"
+}
