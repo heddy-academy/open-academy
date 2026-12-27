@@ -1,0 +1,221 @@
+[
+  {
+    "id": "PACK-SHAPE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A pack is one JSON object in the atlas-pack/1 format, with the fields of the format and no others.",
+    "bad": "\"colour\": \"red\" at the top of the pack",
+    "good": "Only the fields in schema/v1/pack.schema.json",
+    "standard": "#pack-format",
+    "fix": "Remove the field, or move it to where the format has it."
+  },
+  {
+    "id": "PACK-TITLE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A pack has a title of up to 48 characters (20 in Chinese), and never claims to be official or to come from aitutors.me.",
+    "bad": "\"title\": { \"en\": \"The official doubling pack\" }",
+    "good": "\"title\": { \"en\": \"Doubling on a number line\" }",
+    "standard": "#pack-identity",
+    "fix": "Give the pack a short title of your own; never \"official\"."
+  },
+  {
+    "id": "PACK-SUBJECT",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "subject is one of MATH, ENLA, BIOL, CHEM, PHYS, HIST, GEOG, written as the code.",
+    "bad": "\"subject\": \"Maths\"",
+    "good": "\"subject\": \"MATH\"",
+    "standard": "#pack-identity",
+    "fix": "Set subject to the four-letter code of one of the seven subjects."
+  },
+  {
+    "id": "PACK-YEARS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "years lists one to three school years in a row, from 3 to 13.",
+    "bad": "\"years\": [7, 9]",
+    "good": "\"years\": [7, 8]",
+    "standard": "#pack-identity",
+    "fix": "List one to three school years in a row, e.g. [7, 8]."
+  },
+  {
+    "id": "PACK-TOPIC",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Each topic is a topic id from topics/ of the pack's subject and one of its years (Years 7 to 11 only).",
+    "bad": "\"topics\": [\"zz99\"]",
+    "good": "\"topics\": [\"m21\"]",
+    "standard": "#pack-identity",
+    "fix": "Pick topic ids with `node tools/find.mjs <words>`, or leave topics empty."
+  },
+  {
+    "id": "PACK-CHINESE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "English is required everywhere. Chinese is all or nothing: give \"zh\" in every text, or in none.",
+    "bad": "Chinese in the title, none in lesson 2",
+    "good": "\"zh\" in every text, or in none (an English-only pack)",
+    "standard": "#pack-text",
+    "fix": "Add the missing Chinese, or take \"zh\" out everywhere."
+  },
+  {
+    "id": "PACK-LIMITS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A pack keeps to the limits: 1 MB in all, 120 KB a lesson, and the lengths and counts in STANDARD.md.",
+    "bad": "A read step of 3,000 characters",
+    "good": "A read step of up to 1,200 characters",
+    "standard": "#pack-limits",
+    "fix": "Shorten the text, or split it over two steps."
+  },
+  {
+    "id": "PACK-LESSONS",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A pack has 2 to 8 lessons of 10 to 25 minutes, in 1 to 3 units; each lesson has 2 to 8 steps, something to do, at most 2 objects, its sources, and no scores.",
+    "bad": "A lesson of one read step",
+    "good": "A read step, a try-it model and a line to write",
+    "standard": "#pack-lessons",
+    "fix": "Give each lesson 2 to 8 steps with something to do, and name its sources."
+  },
+  {
+    "id": "PACK-ITEM",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A pack sent from GitHub does not point at a Jotbook or Mind map; it carries its own steps.",
+    "bad": "{ \"type\": \"item\", \"key\": \"CJ-MATH-Y7-G001\" }",
+    "good": "A read step or cards in the pack itself",
+    "standard": "#pack-lessons",
+    "fix": "Replace the item step with a read step or cards."
+  },
+  {
+    "id": "PACK-TRY",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A try-it model asks for a guess before it shows anything, and its rule has a result inside the picture at every stop of every slider.",
+    "bad": "\"rule\": \"12 / (n - 3)\" with n reaching 3",
+    "good": "\"rule\": \"n * 2\" on a scale that holds every result",
+    "standard": "#pack-try",
+    "fix": "Change the rule, the sliders or the scale so every stop has a result the learner can guess."
+  },
+  {
+    "id": "PACK-STORY",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A choice story can reach every scene, never traps the learner, marks no choice right or wrong, and shows every source it lists.",
+    "bad": "A scene no choice leads to",
+    "good": "Every scene reachable, every way ends",
+    "standard": "#pack-story",
+    "fix": "Join the scene to the story, or remove it."
+  },
+  {
+    "id": "PACK-MODEL",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A 3D model is built from our parts, each with a label, no two in one place, and opens one way, with the whole picture in words.",
+    "bad": "A part with no label",
+    "good": "Every part labelled, the model described in words",
+    "standard": "#pack-model",
+    "fix": "Give every part a label and a place of its own."
+  },
+  {
+    "id": "PACK-MAKE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A make-it canvas offers pieces by key (small letters and hyphens, used once) and never asks for a right picture.",
+    "bad": "\"key\": \"Tree 1\"",
+    "good": "\"key\": \"tree\"",
+    "standard": "#pack-make",
+    "fix": "Write each piece key in small letters and hyphens, once each."
+  },
+  {
+    "id": "PACK-NO-LINK",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "No web addresses anywhere in a pack. A clip is an idea in words; a source is named in words.",
+    "bad": "\"See www.example.org\"",
+    "good": "\"clipIdeas\": [{ \"lesson\": 1, \"about\": \"Two equal jumps on a number line\" }]",
+    "standard": "#pack-text",
+    "fix": "Remove the web address; name the source in words in the lesson's sources."
+  },
+  {
+    "id": "PACK-NO-MARKUP",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "Plain text only: no HTML or other markup.",
+    "bad": "\"Start at <b>zero</b>\"",
+    "good": "\"Start at zero\"",
+    "standard": "#pack-text",
+    "fix": "Remove the markup and write plain text."
+  },
+  {
+    "id": "PACK-NAMES",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A pack is a grown-up's own work, written for anyone: no name after words like \"my pupil\", no postcode, no @handle and no school's name.",
+    "bad": "\"My pupil Daniel made one jump.\"",
+    "good": "\"A learner made one jump.\"",
+    "standard": "#pack-no-names",
+    "fix": "Remove the name; describe a learner in general words."
+  },
+  {
+    "id": "PACK-QUOTE",
+    "severity": "warn",
+    "checkedBy": "bot",
+    "rule": "Write in your own words. A quotation longer than 25 words gets a warning and a close look.",
+    "bad": "A paragraph of a textbook in quotation marks",
+    "good": "The idea in your own words, the book named in sources",
+    "standard": "#pack-text",
+    "fix": "Put it in your own words, or keep the quotation short."
+  },
+  {
+    "id": "PACK-SUM",
+    "severity": "warn",
+    "checkedBy": "bot",
+    "rule": "Sums in a pack add up. One that does not gets a warning, and the reviewer checks it.",
+    "bad": "\"7 + 7 = 15\"",
+    "good": "\"7 + 7 = 14\"",
+    "standard": "#pack-text",
+    "fix": "Check the sum; if it is wrong on purpose, say so in the text."
+  },
+  {
+    "id": "PACK-LICENCE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A pack is shared under CC-BY-4.0.",
+    "bad": "\"licence\": \"all rights reserved\"",
+    "good": "\"licence\": \"CC-BY-4.0\"",
+    "standard": "#pack-file",
+    "fix": "Set \"licence\": \"CC-BY-4.0\"."
+  },
+  {
+    "id": "PACK-FILE",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A pack sits at items/packs/<subject>/<slug>.json, in its subject's folder, with a lower-case hyphenated name.",
+    "bad": "items/packs/biol/Doubling_1.json for a MATH pack",
+    "good": "items/packs/math/doubling-on-a-number-line.json",
+    "standard": "#pack-file",
+    "fix": "Move or rename the file."
+  },
+  {
+    "id": "PACK-KEY",
+    "severity": "block",
+    "checkedBy": "bot",
+    "rule": "A pack file has no key: the key is given on our review desk.",
+    "bad": "\"key\": \"CP-MATH-0001\"",
+    "good": "No key field",
+    "standard": "#pack-file",
+    "fix": "Remove \"key\"."
+  },
+  {
+    "id": "PACK-OBJECTS-WORK",
+    "severity": "warn",
+    "checkedBy": "person",
+    "rule": "The reviewer opens and finishes every object of the pack, once, before it can go live.",
+    "bad": "An object that cannot be finished",
+    "good": "Every object finished on the review desk",
+    "standard": "#pack-review"
+  }
+]

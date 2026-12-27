@@ -124,8 +124,8 @@ export function jsonFiles(dir) {
   return out.sort();
 }
 
-/** Academy content files: decks, clips, Jotbooks and Mind maps, one JSON file each. */
-export const isContentPath = (p) => /^items\/(decks|clips|jotbooks|maps)\/[^/]+\/[^/]+\.json$/.test(p);
+/** Academy content files: decks, clips, Jotbooks, Mind maps and Learning Packs, one JSON file each. */
+export const isContentPath = (p) => /^items\/(decks|clips|jotbooks|maps|packs)\/[^/]+\/[^/]+\.json$/.test(p);
 
 /**
  * The item a content path belongs to. Decks, clips, Jotbooks and Mind maps are one file each; folder

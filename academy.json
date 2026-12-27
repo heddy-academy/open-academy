@@ -14,7 +14,8 @@
     "common": "rules/v1/common.rules.json",
     "deck": "rules/v1/deck.rules.json",
     "clip": "rules/v1/clip.rules.json",
-    "jotbook": "rules/v1/jotbook.rules.json"
+    "jotbook": "rules/v1/jotbook.rules.json",
+    "pack": "rules/v1/pack.rules.json"
   },
   "commands": {
     "find": "node tools/find.mjs <words…> [--kind deck|clip] [--json]",
@@ -90,6 +91,24 @@
       "assistedBy": { "items": [1, 3], "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$", "requiresSources": false },
       "noLinks": true,
       "key": "written by the weekly import (CJ-… or CM-…); never by hand"
+    },
+    {
+      "kind": "pack",
+      "status": "open",
+      "itemKinds": ["pack"],
+      "path": "items/packs/<subject lower-case>/<slug>.json",
+      "example": "examples/pack.example.json",
+      "schema": "schema/v1/pack.schema.json",
+      "format": "atlas-pack/1",
+      "rules": "rules/v1/pack.rules.json",
+      "checkedWith": "tools/pack-rules.mjs, the checker aitutors.me runs (generated there; do not edit)",
+      "optionalFields": ["words", "clipIdeas", "assistedBy"],
+      "steps": ["read", "cards", "line", "try", "story", "model", "make"],
+      "limits": { "lessons": [2, 8], "units": [1, 3], "steps": [2, 8], "objectsPerLesson": 2, "minutes": [10, 25], "years": [3, 13], "yearsInPack": 3, "topics": 6, "titleEn": 48, "titleZh": 20, "read": 1200, "bytes": 1048576, "lessonBytes": 122880, "quoteWords": 25 },
+      "assistedBy": { "items": [1, 3], "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$", "requiresSources": false },
+      "noLinks": true,
+      "waitsAfterMerge": "a person at aitutors.me finishes every object before the pack goes live",
+      "key": "given on the aitutors.me review desk (CP-…); never written by hand and not written back"
     },
     { "kind": "paper", "status": "planned", "path": "items/papers/<subject>/<slug>/", "note": "original papers only; never an exam board's" },
     { "kind": "whiteboard", "status": "planned", "path": "items/whiteboards/<subject>/<slug>.json" }

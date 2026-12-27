@@ -1,0 +1,234 @@
+{
+  "$schema": "../schema/v1/pack.schema.json",
+  "schema": "atlas-pack/1",
+  "kind": "pack",
+  "title": {
+    "en": "Doubling on a number line",
+    "zh": "在数轴上翻倍"
+  },
+  "promise": {
+    "en": "Guess where a double lands, then jump and see.",
+    "zh": "先猜翻倍后落在哪里，再跳一跳看看。"
+  },
+  "makes": {
+    "en": "My own doubling rule, in my words",
+    "zh": "我自己的翻倍规律，用我自己的话写"
+  },
+  "subject": "MATH",
+  "years": [
+    7
+  ],
+  "topics": [
+    "m21"
+  ],
+  "outcomes": [
+    {
+      "en": "Double a number by making two equal jumps",
+      "zh": "用两次一样长的跳跃把一个数翻倍"
+    },
+    {
+      "en": "Say what happens to a number when it is doubled",
+      "zh": "说出一个数翻倍后会怎样变化"
+    }
+  ],
+  "words": [
+    {
+      "word": {
+        "en": "Double",
+        "zh": "翻倍"
+      },
+      "means": {
+        "en": "Two lots of the same number",
+        "zh": "同一个数的两倍"
+      }
+    }
+  ],
+  "clipIdeas": [
+    {
+      "lesson": 1,
+      "about": "Two equal jumps along a number line"
+    }
+  ],
+  "assistedBy": [
+    "Claude"
+  ],
+  "units": [
+    {
+      "title": {
+        "en": "Two equal jumps",
+        "zh": "两次一样长的跳跃"
+      },
+      "lessons": [
+        1,
+        2
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "no": 1,
+      "title": {
+        "en": "Jump twice",
+        "zh": "跳两次"
+      },
+      "why": {
+        "en": "See a double as two equal jumps.",
+        "zh": "把翻倍看成两次一样长的跳跃。"
+      },
+      "minutes": 15,
+      "sources": [
+        "Our own maths. No outside facts."
+      ],
+      "steps": [
+        {
+          "type": "read",
+          "text": {
+            "en": "Start at zero. Make one jump, then make the same jump again.",
+            "zh": "从 0 出发。跳一次，再跳一次一样长的。"
+          }
+        },
+        {
+          "type": "try",
+          "ref": "jump",
+          "title": {
+            "en": "Two equal jumps",
+            "zh": "两次一样长的跳跃"
+          },
+          "words": {
+            "en": "A number line from 0 to 20. A marker starts at 0.",
+            "zh": "一条从 0 到 20 的数轴。标记从 0 出发。"
+          },
+          "view": "number_line",
+          "ask": {
+            "en": "Choose how long one jump is.",
+            "zh": "选一次跳多远。"
+          },
+          "inputs": [
+            {
+              "name": "n",
+              "label": {
+                "en": "One jump",
+                "zh": "一次跳的长度"
+              },
+              "said": {
+                "en": "One jump was",
+                "zh": "一次跳了"
+              },
+              "from": 1,
+              "to": 10,
+              "step": 1,
+              "start": 3
+            }
+          ],
+          "rule": "n * 2",
+          "scale": {
+            "from": 0,
+            "to": 20
+          },
+          "start": 0,
+          "guess": {
+            "kind": "number",
+            "ask": {
+              "en": "Where will two jumps land? Move your marker.",
+              "zh": "跳两次会落在哪里？移动你的标记。"
+            },
+            "from": 0,
+            "to": 20,
+            "step": 1
+          },
+          "tries": 2,
+          "notice": [
+            {
+              "en": "When I make the jump longer …",
+              "zh": "当我把一次跳得更远时……"
+            }
+          ]
+        },
+        {
+          "type": "line",
+          "ref": "rule",
+          "ask": {
+            "en": "How would you find a double without the number line?",
+            "zh": "不用数轴，你会怎么算出翻倍？"
+          },
+          "starters": [
+            {
+              "en": "To double a number, I …",
+              "zh": "要把一个数翻倍，我……"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "title": {
+        "en": "Doubles to remember",
+        "zh": "要记住的翻倍"
+      },
+      "why": {
+        "en": "Practise doubles you can use every day.",
+        "zh": "练习每天都用得上的翻倍。"
+      },
+      "minutes": 10,
+      "sources": [
+        "Our own maths. No outside facts."
+      ],
+      "steps": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "front": {
+                "en": "Double 6",
+                "zh": "6 翻倍"
+              },
+              "back": {
+                "en": "12",
+                "zh": "12"
+              }
+            },
+            {
+              "front": {
+                "en": "Double 15",
+                "zh": "15 翻倍"
+              },
+              "back": {
+                "en": "30",
+                "zh": "30"
+              }
+            },
+            {
+              "front": {
+                "en": "Double 25",
+                "zh": "25 翻倍"
+              },
+              "back": {
+                "en": "50",
+                "zh": "50"
+              }
+            }
+          ]
+        },
+        {
+          "type": "line",
+          "ref": "tell",
+          "ask": {
+            "en": "Which double was hardest? How did you work it out?",
+            "zh": "哪个翻倍最难？你是怎么算出来的？"
+          },
+          "starters": [
+            {
+              "en": "The hardest one was … because …",
+              "zh": "最难的是……因为……"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "madeBy": [
+    "example-maker"
+  ],
+  "licence": "CC-BY-4.0"
+}

@@ -49,7 +49,7 @@ until the check is clean: the bot runs exactly the same check, from the main bra
 ## Hard rules
 
 - **One item per pull request** (`PR-ONE-ITEM`). Only add or edit files under `items/decks/`, `items/clips/`,
-  `items/jotbooks/` or `items/maps/`
+  `items/jotbooks/`, `items/maps/` or `items/packs/`
   (`PR-SCOPE`); never delete one (`PR-DELETE`); never touch `tools/` or `.github/` (`PR-CHECKS`).
 - **At most three open pull requests per person** (`PR-TOO-MANY-OPEN`; `policy.maxOpenPrsPerAuthor`). Wait for
   one to close before opening another.
@@ -64,6 +64,9 @@ until the check is clean: the bot runs exactly the same check, from the main bra
   A Jotbook or mind map holds no links at all (`JOT-NO-LINK`): name a book or video in each jot's `from` instead.
 - **A Jotbook or mind map is the person's own work** (`JOT-NAMES`). Their own notes in their own words, never a
   child's, and never anyone's name. Never write `key` (`JOT-KEY`): the weekly import adds it.
+- **A Learning Pack is the person's own work too** (`PACK-NAMES`), with no links or pictures (`PACK-NO-LINK`): a
+  clip is an idea in words, and each lesson names its sources in words. Never write `key` (`PACK-KEY`). Tell the
+  person it waits after the merge, until someone at aitutors.me has finished every object in it.
 - **The person reads every card before the pull request** (`PR-PERSON-READ`). Show them the item and wait for their
   yes. They tick the template's boxes, not you.
 - **Original work only** (`ITEM-OWN-WORDS`). Write in your own words. Never copy an exam board's, a publisher's or a

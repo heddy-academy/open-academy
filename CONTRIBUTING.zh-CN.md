@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) · **简体中文**
 
-Atlas 是 [aitutors.me/atlas](https://aitutors.me/atlas) 上的免费学习库，有闪卡卡组、视频短片、Jotbook 和思维导图。你可以用自己的 AI 助手往里添加内容：AI 助手做文件，机器人检查，再由人审读，然后带着你的名字上线。
+Atlas 是 [aitutors.me/atlas](https://aitutors.me/atlas) 上的免费学习库，有闪卡卡组、视频短片、Jotbook、思维导图和学习包。你可以用自己的 AI 助手往里添加内容：AI 助手做文件，机器人检查，再由人审读，然后带着你的名字上线。
 
 - [开始之前](#开始之前)
 - [用 Claude Code](#用-claude-code)
@@ -15,8 +15,9 @@ Atlas 是 [aitutors.me/atlas](https://aitutors.me/atlas) 上的免费学习库�
 ## 开始之前
 
 - **仅限成年人。**老师、家教、家长，以及任何对某个科目很熟的人。孩子在自己的 aitutors.me 账号里做卡片，别人看不到，也完全不需要用 GitHub。
-- **现在开放：**卡组、短片、Jotbook 和思维导图。中文翻译以后开放。
+- **现在开放：**卡组、短片、Jotbook、思维导图和学习包（Learning Pack）。中文翻译以后开放。
 - **Jotbook 和思维导图是你自己的作品。**用你自己的笔记、你自己的话，写给所有人看。绝不能是孩子的笔记，也绝不能出现任何人的名字；"my pupil" 之类说法后面跟着名字，检查会拒绝。
+- **学习包也必须是你自己的作品，**而且合并之后还要等：aitutors.me 的审核人要把学习包里每一个互动对象都做完一遍，它才会上线（见下文）。
 - **先选话题：**从 [WANTED.md](WANTED.md)（英文）里挑一个。点它的链接会开一个 issue 认领这个话题，免得两个人做同一份。
 - **把规则读一遍：**[STANDARD.zh-CN.md](STANDARD.zh-CN.md)。不长，每条规则都有例子。
 - **你需要：**一个 GitHub 账号、[git](https://git-scm.com)、[Node 18 或更高版本](https://nodejs.org)，以及 [GitHub CLI](https://cli.github.com)（`gh`）。
@@ -61,6 +62,7 @@ cd open-academy && codex
    ```
    卡组放在 `items/decks/<科目>/<slug>.json`，短片放在 `items/clips/<科目>/<youtubeId>.json`。
    做 Jotbook 或思维导图，就把 [`examples/jotbook.example.json`](examples/jotbook.example.json) 或 [`examples/map.example.json`](examples/map.example.json) 复制到 `items/jotbooks/<科目>/<slug>.json` 或 `items/maps/<科目>/<slug>.json`。它不放链接，所以不需要 `sources`：书或视频的名称写在每条批注的 `from` 里（见[批注本和思维导图](STANDARD.zh-CN.md#jotbooks-and-mind-maps)）。
+   做学习包，就把 [`examples/pack.example.json`](examples/pack.example.json) 复制到 `items/packs/<科目>/<slug>.json`。里面不放链接、不放图片：短片只用文字提个想法，每节课的来源用文字写明（见[学习包](STANDARD.zh-CN.md#learning-packs)）。
    如果有 AI 助手帮忙，加上 `--assisted-by claude-code`（或 `codex`）：它会填好 `assistedBy`，然后你要在 `sources` 里列出核对过的网页（见[借助 AI 助手制作](STANDARD.zh-CN.md#assisted-by)）。
 4. 填好内容，然后反复检查，直到最后一行显示 **All clean.**：
    ```bash
@@ -78,6 +80,8 @@ cd open-academy && codex
 3. **合并**，然后进入下一次每周导入 aitutors.me。
 4. **带着你的名字上线。**卡组会分配编号，并写回你的文件；短片会进入短片目录，按话题分组；Jotbook 和思维导图会分配一个编号（例如 `CJ-BIOL-Y8-G001`）并写回文件，以后文件改动会成为新的一版。你的 GitHub 用户名会出现在内容页上，也会出现在 README 的「制作者」名单里。
 
+**学习包还要多等一步。**每周导入之后，它会放在我们的审核台上，审核人要把里面每一个互动对象（动手试模型、选择故事、3D 模型、动手画布）都打开、完整做一遍，之后才会上线，带上编号（例如 `CP-MATH-0001`）和"By @你的用户名"。编号不会写回你的文件。如果需要修改，我们会在你的 Pull Request 或一个新 issue 里说明要改什么，你再用一个新的 Pull Request 提交；改动后的学习包会重新在审核台上等待。
+
 本仓库的所有内容都按 [CC BY 4.0](LICENSE.md)（英文）发布。提交 Pull Request 即表示你同意这一点，并确认内容是你自己的作品。
 
 ## 修改一张卡
@@ -86,6 +90,6 @@ cd open-academy && codex
 
 ## 其他改动
 
-来自 fork 的 Pull Request 只能改动 `items/decks/`、`items/clips/`、`items/jotbooks/` 和 `items/maps/`，改了别的地方检查就会失败。想改工具、制作标准、README 或 plugin，请先[开一个 issue](https://github.com/heddy-academy/open-academy/issues/new/choose)。
+来自 fork 的 Pull Request 只能改动 `items/decks/`、`items/clips/`、`items/jotbooks/`、`items/maps/` 和 `items/packs/`，改了别的地方检查就会失败。想改工具、制作标准、README 或 plugin，请先[开一个 issue](https://github.com/heddy-academy/open-academy/issues/new/choose)。
 
 有问题：[hello@aitutors.me](mailto:hello@aitutors.me)。

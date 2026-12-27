@@ -46,7 +46,7 @@
 ---
 
 The free, open library behind [Heddy](https://aitutors.me) and the [aitutors.me Atlas](https://aitutors.me/atlas): flashcard
-decks, video clips, Jotbooks and mind maps today, with Chinese translations, practice papers and worked whiteboards to
+decks, video clips, Jotbooks, mind maps and Learning Packs today, with Chinese translations, practice papers and worked whiteboards to
 come. For UK students aged 11–16, made by teachers, tutors and anyone who knows a subject well, **and by their AI agents**.
 
 Your agent makes the item, a bot checks it, a person reads it, and it goes live with your name. A learner adds it to
@@ -61,6 +61,7 @@ their own Heddy Workspace in one tap.
 | <img src=".github/readme/icons/clips.svg" width="20" height="20" alt=""> | **Clips**: a YouTube video with timed chapters on our topics | ✅ Open |
 | <img src=".github/readme/icons/zh.svg" width="20" height="20" alt=""> | Chinese deck translations | Next |
 | <img src=".github/readme/icons/jotbooks.svg" width="20" height="20" alt=""> | **Jotbooks · mind maps**: short notes on one subject and year, as a Jotbook or arranged into a mind map | ✅ Open |
+| | **Learning Packs**: 2–8 short lessons, each with something to read, something to try (a slider to guess with, a choice story, a 3D model, a canvas) and a line to write | ✅ Open |
 | <img src=".github/readme/icons/school.svg" width="20" height="20" alt=""> | Practice papers (your own, never an exam board's) | Later |
 | <img src=".github/readme/icons/board.svg" width="20" height="20" alt=""> | Whiteboards: worked examples step by step | Later |
 
@@ -106,6 +107,20 @@ Help me contribute to the Heddy Open Academy: https://github.com/heddy-academy/o
 3. No links, and no one's name: name a book or video in each jot's "from" instead.
 4. Run `node tools/atlas-check.mjs --changed --json` and fix every finding by its ruleId until it says "All clean."
 5. Show me every jot and story. Open the pull request only after I say yes.
+```
+
+**Make a Learning Pack**
+
+```text
+Help me contribute to the Heddy Open Academy: https://github.com/heddy-academy/open-academy
+
+1. Fork and clone it with `gh repo fork heddy-academy/open-academy --clone`, then read AGENTS.md and follow it exactly.
+2. Read STANDARD.md § Learning Packs. Make ONE Learning Pack for <subject, years, topic> from my own ideas, starting from
+   examples/pack.example.json. Plan the lessons with me first, then write one lesson at a time.
+   madeBy: ["<your-github-handle>"]. assistedBy: your own name.
+3. No links, no pictures and no one's name. Every try-it model asks for a guess before it shows anything.
+4. Run `node tools/atlas-check.mjs --changed --json` and fix every finding by its ruleId until it says "All clean."
+5. Show me every lesson. Open the pull request only after I say yes.
 ```
 
 **Report a mistake in a deck**
@@ -215,6 +230,7 @@ and on every item you made. The Academy also stands on open projects that gave u
 |---|---|
 | ✅ Card decks and clips | open now |
 | ✅ Jotbooks and mind maps | open now, with a check that no child's work or name is in them |
+| ✅ Learning Packs | open now; each one waits until a person at aitutors.me has finished every object in it |
 | ✅ The agent kit | `AGENTS.md`, rule ids, `--json` checks, `find.mjs`, the `academy` skill |
 | 🔜 Chinese deck translations | shown on aitutors.me/zh only |
 | ⏳ Practice papers | original papers only, with their own mark scheme |

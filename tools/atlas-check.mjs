@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// atlas-check — checks Academy decks, clips, Jotbooks and Mind maps against STANDARD.md.
+// atlas-check — checks Academy decks, clips, Jotbooks, Mind maps and Learning Packs against STANDARD.md.
 //
 //   node tools/atlas-check.mjs <file> [<file> …]   check these files
 //   node tools/atlas-check.mjs --changed           files that differ from origin/main
@@ -21,6 +21,7 @@ import {
   rules, takenSlugs, topics, wanted,
 } from './lib.mjs';
 import { checkJotbook } from './jotbook-check.mjs';
+import { checkPackFile } from './pack-check.mjs';
 
 // ── Rules shared with the product (lib/learner/flashcards.ts) ─────────────────
 
@@ -614,10 +615,13 @@ export function checkItem(item, where, { tree = EMPTY_TREE, base = null } = {}) 
   }
   const ctx = { ...tree, base };
   const JOT_KINDS = ['jotbook', 'jotbook_map', 'map'];
-  r.kind = item.kind === 'deck' || item.kind === 'clip' || JOT_KINDS.includes(item.kind) ? item.kind : null;
+  r.kind = item.kind === 'deck' || item.kind === 'clip' || item.kind === 'pack' || JOT_KINDS.includes(item.kind) ? item.kind : null;
   injectionCheck(item, r);
   const inJotFolder = where.startsWith('items/jotbooks/') || where.startsWith('items/maps/');
-  if (inJotFolder || JOT_KINDS.includes(item.kind)) {
+  if (where.startsWith('items/packs/') || item.kind === 'pack') {
+    if (!where.startsWith('items/packs/') && where.startsWith('items/')) r.error('ITEM-KIND', '/kind', 'a Learning Pack belongs in items/packs/', 'Move the file to items/packs/<subject>/.');
+    checkPackFile(item, where, r);
+  } else if (inJotFolder || JOT_KINDS.includes(item.kind)) {
     if (where.startsWith('items/decks/') || where.startsWith('items/clips/')) r.error('ITEM-KIND', '/kind', 'a Jotbook or Mind map belongs in items/jotbooks/ or items/maps/', 'Move the file to items/jotbooks/<subject>/ or items/maps/<subject>/.');
     checkJotbook(item, where, r, unknownKeys);
   } else if (item.kind === 'deck') {
@@ -627,7 +631,7 @@ export function checkItem(item, where, { tree = EMPTY_TREE, base = null } = {}) 
     if (where.startsWith('items/decks/')) r.error('ITEM-KIND', '/kind', 'a clip file belongs in items/clips/', 'Move the file to items/clips/<subject>/, or set kind to "deck" if it is a deck.');
     checkClip(item, where, r, ctx);
   } else {
-    r.error('ITEM-KIND', '/kind', 'kind must be "deck", "clip", "jotbook", "jotbook_map" or "map"', 'Set kind to one of the open kinds; academy.json lists them.');
+    r.error('ITEM-KIND', '/kind', 'kind must be "deck", "clip", "jotbook", "jotbook_map", "map" or "pack"', 'Set kind to one of the open kinds; academy.json lists them.');
   }
   if (!base && isContentPath(where)) wantedCheck(item, r);
   return r;
@@ -652,7 +656,7 @@ export function checkFile(path, tree = indexTree()) {
 /** Resolve the command line into a list of files to check. */
 export function targets(argv) {
   if (argv.includes('--all')) {
-    return ['decks', 'clips', 'jotbooks', 'maps'].flatMap((k) => jsonFiles(join(contentDir(), 'items', k)));
+    return ['decks', 'clips', 'jotbooks', 'maps', 'packs'].flatMap((k) => jsonFiles(join(contentDir(), 'items', k)));
   }
   if (argv.includes('--changed')) {
     return changedFiles()

@@ -1,0 +1,347 @@
+{
+ "$comment": "Shared by aitutors.me (tests/atlas-packs/github-parity.test.ts, against lib/atlas/pack-standard.ts) and the Open Academy (tools/selftest.mjs, against tools/pack-rules.mjs). Each case patches pack.valid.json (englishOnly: every \"zh\" taken out first; set: JSON Pointer -> value; remove: pointers) and lists EXACTLY the pack-standard problem codes it raises (codes [] = none) and whether the weekly import takes it (imports). Checked as GitHub checks: P4 objects on, no household names, no site items. GENERATED copy in the Academy: edit it in aitutors.me scripts/atlas/academy/fixtures/packs/.",
+ "cases": [
+  {
+   "name": "the valid pack is clean",
+   "set": {},
+   "remove": [],
+   "codes": [],
+   "imports": true
+  },
+  {
+   "name": "English only (no Chinese anywhere) is clean",
+   "englishOnly": true,
+   "set": {},
+   "remove": [],
+   "codes": [],
+   "imports": true
+  },
+  {
+   "name": "an email address in a lesson",
+   "set": {
+    "/lessons/0/steps/0/text/en": "Write to sam.jones@example.com for help."
+   },
+   "remove": [],
+   "codes": [
+    "email"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a phone number in a lesson",
+   "set": {
+    "/lessons/0/steps/0/text/en": "Ring 07700 900123 if you get stuck."
+   },
+   "remove": [],
+   "codes": [
+    "phone"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a web address in a lesson",
+   "set": {
+    "/lessons/0/steps/0/text/en": "See www.example.org for more doubles."
+   },
+   "remove": [],
+   "codes": [
+    "link"
+   ],
+   "imports": false
+  },
+  {
+   "name": "HTML in a lesson",
+   "set": {
+    "/lessons/0/steps/0/text/en": "Start at <b>zero</b> and jump."
+   },
+   "remove": [],
+   "codes": [
+    "markup"
+   ],
+   "imports": false
+  },
+  {
+   "name": "no title",
+   "set": {
+    "/title": {
+     "en": "",
+     "zh": ""
+    }
+   },
+   "remove": [],
+   "codes": [
+    "no_title"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a title that claims to be official",
+   "set": {
+    "/title/en": "The official doubling pack"
+   },
+   "remove": [],
+   "codes": [
+    "official"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a subject we do not have",
+   "set": {
+    "/subject": "Music"
+   },
+   "remove": [],
+   "codes": [
+    "bad_subject"
+   ],
+   "imports": false
+  },
+  {
+   "name": "years with a gap",
+   "set": {
+    "/years": [
+     7,
+     9
+    ]
+   },
+   "remove": [],
+   "codes": [
+    "bad_year"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a topic that is not on the map",
+   "set": {
+    "/topics": [
+     "zz99"
+    ]
+   },
+   "remove": [],
+   "codes": [
+    "topic_unknown"
+   ],
+   "imports": false
+  },
+  {
+   "name": "Chinese in an English field",
+   "set": {
+    "/promise/en": "先猜 then jump"
+   },
+   "remove": [],
+   "codes": [
+    "cjk_in_en"
+   ],
+   "imports": false
+  },
+  {
+   "name": "Chinese missing in one place",
+   "set": {
+    "/makes/zh": null
+   },
+   "remove": [],
+   "codes": [
+    "zh_missing"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a lesson that is too long",
+   "set": {
+    "/lessons/0/minutes": 40
+   },
+   "remove": [],
+   "codes": [
+    "minutes"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a field the format does not have",
+   "set": {
+    "/colour": "red"
+   },
+   "remove": [],
+   "codes": [
+    "unknown_field"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a score in the pack",
+   "set": {
+    "/lessons/0/steps/2/score": 3
+   },
+   "remove": [],
+   "codes": [
+    "scored"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a rule that divides by zero",
+   "set": {
+    "/lessons/0/steps/1/rule": "2 / (n - 3) + 10"
+   },
+   "remove": [],
+   "codes": [
+    "rule_none"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a rule that leaves the picture",
+   "set": {
+    "/lessons/0/steps/1/rule": "n * 5"
+   },
+   "remove": [],
+   "codes": [
+    "off_picture"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a try-it model with no guess",
+   "set": {},
+   "remove": [
+    "/lessons/0/steps/1/guess"
+   ],
+   "codes": [
+    "no_guess",
+    "off_guess"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a step type that does not exist",
+   "set": {
+    "/lessons/1/steps/0/type": "video"
+   },
+   "remove": [],
+   "codes": [
+    "step_type"
+   ],
+   "imports": false
+  },
+  {
+   "name": "only one card",
+   "set": {
+    "/lessons/1/steps/0/cards": [
+     {
+      "front": {
+       "en": "Double 6",
+       "zh": "6 翻倍"
+      },
+      "back": {
+       "en": "12",
+       "zh": "12"
+      }
+     }
+    ]
+   },
+   "remove": [],
+   "codes": [
+    "too_few"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a lesson missing from the units",
+   "set": {
+    "/units/0/lessons": [
+     1
+    ]
+   },
+   "remove": [],
+   "codes": [
+    "units"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a step that points at a Jotbook (no site account on GitHub)",
+   "set": {
+    "/lessons/1/steps/0": {
+     "type": "item",
+     "key": "CJ-MATH-Y7-G001"
+    }
+   },
+   "remove": [],
+   "codes": [
+    "item_not_yours"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a name after 'my pupil'",
+   "set": {
+    "/lessons/0/steps/0/text/en": "My pupil Daniel made one jump, then the same jump again."
+   },
+   "remove": [],
+   "codes": [
+    "name_after"
+   ],
+   "imports": false
+  },
+  {
+   "name": "a school's name",
+   "set": {
+    "/lessons/0/steps/0/text/en": "At Riverside Academy we start at zero and jump twice."
+   },
+   "remove": [],
+   "codes": [
+    "school"
+   ],
+   "imports": false
+  },
+  {
+   "name": "an @handle in a lesson",
+   "set": {
+    "/lessons/0/steps/0/text/en": "Ask @mathsfan for a hint, then start at zero."
+   },
+   "remove": [],
+   "codes": [
+    "handle"
+   ],
+   "imports": false
+  },
+  {
+   "name": "assistedBy is not a list of names",
+   "set": {
+    "/assistedBy": "Claude"
+   },
+   "remove": [],
+   "codes": [],
+   "imports": false
+  },
+  {
+   "name": "a sum that is wrong is a note for the desk, not a refusal",
+   "set": {
+    "/lessons/0/steps/0/text/en": "Start at zero. Someone wrote 7 + 7 = 15 on the board. Make one jump, then the same jump again."
+   },
+   "remove": [],
+   "codes": [
+    "sum"
+   ],
+   "imports": true
+  },
+  {
+   "name": "another format (schema atlas-pack/2)",
+   "set": {
+    "/schema": "atlas-pack/2"
+   },
+   "remove": [],
+   "codes": [],
+   "imports": false
+  },
+  {
+   "name": "not a pack (kind map)",
+   "set": {
+    "/kind": "map"
+   },
+   "remove": [],
+   "codes": [],
+   "imports": false
+  }
+ ]
+}
